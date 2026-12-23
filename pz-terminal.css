@@ -500,3 +500,15 @@
 
 .msg--pending .msg-bubble{border-style:dashed;opacity:.92}
 .msg-pending-tag{color:#9a4a20!important;border-color:#e4c39f!important;background:#fff5e9}
+
+/* ---------- 320px 小屏：终端顶栏收紧，避免头像/操作区被挤出屏幕 ---------- */
+@media (max-width:360px){
+  .term-top{padding:7px 6px;gap:4px}
+  .term-top-brand{gap:4px;font-size:12px}
+  .term-top-brand img{width:23px;height:23px}
+  .term-srv-mobile{gap:3px}
+  .term-srv-mobile .term-srv-btn{padding:4px 5px;min-height:34px}
+  .term-srv-mobile .term-srv-btn b{font-size:8.5px}
+  .term-icon-btn{min-width:30px;min-height:30px}
+  .term-top-avatar{display:none!important}
+}
