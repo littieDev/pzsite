@@ -1,0 +1,209 @@
+/* pz-terminal-servers.css — 鼠服终端 · 服务器模块（基础信息 + 在线人数/名单 + 只读活点地图）
+ * 独立组件样式：由 terminal.html 引入（或由 pz-terminal-servers.js 自动补引）；与 pz-terminal.css 的 --t-* 主题色对齐。
+ * 只读：无任何玩家移动/传送/操作入口；坐标来自上报模组（待接入），无坐标时照实标注。
+ */
+.pzts-root {
+  --pzts-bg: var(--t-paper2, #fbf8f1);
+  --pzts-bg2: #fffdf9;
+  --pzts-ink: var(--t-ink, #1f2a24);
+  --pzts-ink2: #3a4137;
+  --pzts-muted: var(--t-muted, #6f7165);
+  --pzts-line: var(--t-line, #ddd2bd);
+  --pzts-line2: #ece3d3;
+  --pzts-rust: var(--t-rust, #a8432b);
+  --pzts-orange: var(--t-orange, #c56a2a);
+  --pzts-amber: var(--t-amber, #d9a427);
+  --pzts-green: var(--t-green, #2f4a3a);
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  color: var(--pzts-ink);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  text-align: left;
+}
+.pzts-root *, .pzts-root *::before, .pzts-root *::after { box-sizing: border-box; }
+.pzts-root [hidden] { display: none !important; }
+.pzts-root button { font: inherit; cursor: pointer; }
+.pzts-root h3 { margin: 0; }
+
+/* ---------- 摘要条 ---------- */
+.pzts-summary {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 7px 12px;
+  padding: 10px 13px; margin-bottom: 10px;
+  border: 1px solid var(--pzts-line); border-radius: 14px;
+  background: linear-gradient(180deg, #fffdf9, #fbf7ee);
+  box-shadow: 0 4px 14px rgba(70, 58, 36, .04);
+}
+.pzts-summary-main { display: inline-flex; align-items: baseline; gap: 5px; font-weight: 800; color: #4a4136; }
+.pzts-summary-main b { font-size: 22px; line-height: 1; font-weight: 900; color: var(--pzts-rust); font-variant-numeric: tabular-nums; letter-spacing: -.5px; }
+.pzts-summary-main small { font-size: 11px; font-weight: 700; color: #7b7464; }
+.pzts-summary-main .pzts-slash { color: #b9ad99; font-weight: 600; margin: 0 1px; }
+.pzts-badge {
+  display: inline-flex; align-items: center; gap: 4px; flex: none;
+  padding: 2px 7px; border-radius: 99px; border: 1px solid #e4c39f;
+  background: #fff5e9; color: #9a4a20; font-size: 9px; font-weight: 800; letter-spacing: .02em;
+  white-space: nowrap;
+}
+.pzts-badge::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--pzts-orange); }
+.pzts-badge--muted { border-color: #e3d9c6; background: #faf5ea; color: #8a7c63; }
+.pzts-badge--muted::before { background: #b9a98c; }
+.pzts-summary-meta { margin-left: auto; display: flex; flex-wrap: wrap; align-items: center; gap: 3px 9px; font-size: 10px; color: var(--pzts-muted); text-align: right; }
+.pzts-summary-meta .is-stale { color: #a05a2a; font-weight: 700; }
+
+/* ---------- 基础信息（两服） ---------- */
+.pzts-servers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 10px; }
+.pzts-srv {
+  position: relative; overflow: hidden; min-width: 0;
+  border: 1px solid var(--pzts-line); border-radius: 16px;
+  background: var(--pzts-bg2); padding: 12px 13px 12px 16px;
+  box-shadow: 0 6px 16px rgba(70, 58, 36, .045);
+}
+.pzts-srv::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--pzts-orange); }
+.pzts-srv--ace::before { background: var(--pzts-rust); }
+.pzts-srv-head { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 7px; }
+.pzts-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: var(--pzts-orange); box-shadow: 0 0 0 3px rgba(197, 106, 42, .14); }
+.pzts-srv--ace .pzts-dot { background: var(--pzts-rust); box-shadow: 0 0 0 3px rgba(168, 67, 43, .13); }
+.pzts-srv-name { font-size: 14px; font-weight: 900; letter-spacing: -.2px; color: var(--pzts-ink); }
+.pzts-srv-online { margin-left: auto; flex: none; font-size: 11px; font-weight: 800; color: #5a4a36; font-variant-numeric: tabular-nums; }
+.pzts-srv-online b { font-size: 15px; font-weight: 900; color: #8a4a1f; }
+.pzts-srv--ace .pzts-srv-online b { color: #8f3420; }
+.pzts-srv-online small { font-size: 10px; font-weight: 600; color: #8a8270; }
+.pzts-srv-bar { height: 5px; margin: 8px 0 9px; border-radius: 99px; background: #efe6d7; overflow: hidden; }
+.pzts-srv-bar i { display: block; height: 100%; min-width: 3px; border-radius: 99px; background: linear-gradient(90deg, #c56a2a, #e2a05e); }
+.pzts-srv--ace .pzts-srv-bar i { background: linear-gradient(90deg, #a8432b, #d98a65); }
+.pzts-meta { margin: 0; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 9px; font-size: 10.5px; line-height: 1.55; }
+.pzts-meta dt { color: var(--pzts-muted); white-space: nowrap; font-weight: 600; }
+.pzts-meta dd { margin: 0; min-width: 0; color: var(--pzts-ink2); overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.pzts-meta dd.is-mono { font-family: ui-monospace, SFMono-Regular, Consolas, monospace; font-size: 10px; letter-spacing: -.1px; }
+
+/* ---------- 地图 + 名单 ---------- */
+.pzts-live { display: grid; grid-template-columns: minmax(0, 1.32fr) minmax(0, .88fr); gap: 10px; align-items: start; }
+.pzts-card {
+  min-width: 0; border: 1px solid var(--pzts-line); border-radius: 16px;
+  background: var(--pzts-bg2); padding: 12px 13px;
+  box-shadow: 0 6px 16px rgba(70, 58, 36, .045);
+}
+.pzts-cardhead { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+.pzts-kicker { display: block; margin-bottom: 1px; font: 800 8.5px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .14em; color: var(--pzts-rust); text-transform: uppercase; }
+.pzts-cardtitle { margin: 0; font-size: 16px; font-weight: 900; letter-spacing: -.3px; color: var(--pzts-ink); }
+.pzts-count { display: inline-flex; align-items: center; justify-content: center; min-width: 21px; height: 20px; padding: 0 6px; margin-left: 4px; border-radius: 99px; background: #f3e7d3; color: #8a4a1f; font-size: 11px; font-weight: 800; vertical-align: middle; font-variant-numeric: tabular-nums; }
+.pzts-readonly { flex: none; display: inline-flex; align-items: center; gap: 4px; min-height: 24px; padding: 2px 8px; border: 1px solid #e4c39f; border-radius: 99px; background: #fff5e9; color: #9a4a20; font-size: 9px; font-weight: 800; white-space: nowrap; }
+.pzts-readonly::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: #b77a3c; }
+.pzts-mapnote { margin: 0 0 7px; font-size: 10px; line-height: 1.6; color: var(--pzts-muted); }
+
+.pzts-map {
+  position: relative; width: 100%; aspect-ratio: 16 / 10; min-height: 208px;
+  border-radius: 12px; overflow: hidden; border: 1px solid #1e3d33;
+  background: radial-gradient(70% 80% at 50% 42%, #244c3e 0%, #122a23 60%, #0a1512 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .04);
+  isolation: isolate;
+}
+.pzts-mapbg { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+.pzts-maptop { position: absolute; left: 10px; top: 8px; z-index: 4; font: 800 8px/1.4 ui-monospace, SFMono-Regular, Consolas, monospace; letter-spacing: .12em; color: rgba(243, 236, 217, .5); pointer-events: none; }
+.pzts-town {
+  position: absolute; z-index: 2; transform: translate(6px, -50%);
+  display: inline-flex; align-items: center; gap: 4px;
+  font-size: 9px; font-weight: 700; line-height: 1.2; color: rgba(243, 236, 217, .82);
+  white-space: nowrap; pointer-events: none; text-shadow: 0 1px 2px rgba(0, 0, 0, .55);
+}
+.pzts-town::before { content: ""; width: 5px; height: 5px; flex: none; border-radius: 50%; background: #f2c14e; opacity: .88; box-shadow: 0 0 0 3px rgba(242, 193, 78, .15); }
+.pzts-town.is-right { transform: translate(calc(-100% - 6px), -50%); flex-direction: row-reverse; }
+.pzts-pt {
+  position: absolute; z-index: 4; width: 12px; height: 12px; margin: 0;
+  transform: translate(-50%, -50%); border-radius: 50%;
+  border: 2px solid #fffdf9; background: #ff9a7c;
+  box-shadow: 0 0 0 4px rgba(0, 0, 0, .28), 0 0 12px rgba(255, 154, 124, .55);
+}
+.pzts-pt--ace { background: #7ebcff; box-shadow: 0 0 0 4px rgba(0, 0, 0, .28), 0 0 12px rgba(126, 188, 255, .55); }
+.pzts-ptlabel {
+  position: absolute; z-index: 5; transform: translate(-50%, -190%);
+  max-width: 110px; padding: 2px 5px; border-radius: 5px;
+  background: rgba(10, 21, 18, .84); color: #f3ecd9;
+  font-size: 8.5px; font-weight: 700; line-height: 1.35; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  pointer-events: none;
+}
+.pzts-mapempty {
+  position: absolute; left: 50%; bottom: 11px; z-index: 5; transform: translateX(-50%);
+  width: calc(100% - 22px); max-width: 430px; padding: 7px 10px;
+  border: 1px dashed rgba(242, 193, 78, .38); border-radius: 10px;
+  background: rgba(10, 21, 18, .8); color: #f3ecd9;
+  text-align: center; font-size: 9.5px; line-height: 1.6;
+  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+}
+.pzts-mapempty b { display: block; color: #f2c14e; font-size: 10px; font-weight: 800; margin-bottom: 1px; }
+.pzts-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 11px; margin-top: 7px; font-size: 9.5px; color: var(--pzts-muted); }
+.pzts-legend span { display: inline-flex; align-items: center; gap: 4px; }
+.pzts-legend i { width: 7px; height: 7px; border-radius: 50%; flex: none; }
+.pzts-legend .lg-bao { background: #c56a2a; }
+.pzts-legend .lg-ace { background: #a8432b; }
+.pzts-legend .lg-loc { background: #f2c14e; }
+.pzts-legend .pzts-legend-aside { margin-left: auto; font-variant-numeric: tabular-nums; }
+.pzts-coords { margin: 7px 0 0; font-size: 9.5px; line-height: 1.7; color: var(--pzts-muted); }
+.pzts-coords b { color: #5a4a36; font-weight: 800; }
+
+/* ---------- 在线名单 ---------- */
+.pzts-roster-empty { padding: 18px 8px; text-align: center; font-size: 11px; color: var(--pzts-muted); }
+.pzts-group { margin-top: 7px; }
+.pzts-group:first-of-type { margin-top: 3px; }
+.pzts-grouphead { display: flex; align-items: center; gap: 6px; margin-bottom: 2px; padding-bottom: 4px; border-bottom: 1px dashed var(--pzts-line2); font-size: 10.5px; font-weight: 800; color: #4a5145; }
+.pzts-grouphead > i { width: 7px; height: 7px; flex: none; border-radius: 50%; background: var(--pzts-orange); }
+.pzts-grouphead.is-ace > i { background: var(--pzts-rust); }
+.pzts-grouphead .pzts-group-count { margin-left: auto; font-size: 9px; font-weight: 700; color: var(--pzts-muted); }
+.pzts-player { display: flex; align-items: center; gap: 7px; padding: 5px 0; border-bottom: 1px dashed rgba(221, 210, 189, .55); min-width: 0; }
+.pzts-player:last-child { border-bottom: 0; }
+.pzts-avatar { flex: none; width: 26px; height: 26px; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; background: #f3e7d3; color: #8a4a1f; font-size: 11px; font-weight: 800; line-height: 1; }
+.pzts-player--ace .pzts-avatar { background: #f6ddd2; color: #8f3420; }
+.pzts-playerinfo { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
+.pzts-pname { font-size: 11.5px; font-weight: 700; color: var(--pzts-ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pzts-psub { font-size: 8.5px; line-height: 1.45; color: var(--pzts-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pzts-tag { flex: none; padding: 2px 6px; border: 1px solid #e4c39f; border-radius: 99px; background: #fff5e9; color: #9a4a20; font-size: 8px; font-weight: 800; line-height: 1.4; white-space: nowrap; }
+.pzts-tag.is-loc { border-color: #b9cfb0; background: #eef4e9; color: #3c5a3f; }
+.pzts-pending-note { margin-top: 8px; padding: 7px 9px; border: 1px dashed #e0cdaa; border-radius: 10px; background: #fffaf2; color: #7c6a52; font-size: 9px; line-height: 1.65; }
+.pzts-pending-note b { color: #8c4a22; font-weight: 800; }
+
+/* ---------- 加载 / 离线 / 错误 ---------- */
+.pzts-state { padding: 26px 16px; border: 1px dashed var(--pzts-line); border-radius: 16px; background: rgba(251, 248, 241, .72); text-align: center; color: var(--pzts-muted); font-size: 11px; line-height: 1.7; }
+.pzts-state b { display: block; margin-bottom: 3px; color: var(--pzts-ink2); font-size: 13px; font-weight: 900; }
+.pzts-state svg { width: 26px; height: 26px; margin: 0 auto 6px; display: block; color: #c2a57e; }
+.pzts-retry { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 44px; margin-top: 10px; padding: 0 16px; border: 1px solid #d9c5a5; border-radius: 10px; background: #fffdf9; color: #7a4a22; font-size: 11px; font-weight: 800; }
+.pzts-retry:hover { border-color: #c56a2a; background: #fffaf2; }
+.pzts-retry:focus-visible, .pzts-root a:focus-visible { outline: 2px solid var(--pzts-orange); outline-offset: 2px; }
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 900px) {
+  .pzts-live { grid-template-columns: minmax(0, 1fr); }
+  .pzts-map { min-height: 196px; }
+}
+@media (max-width: 640px) {
+  .pzts-root { font-size: 12.5px; }
+  .pzts-servers { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pzts-summary { padding: 9px 11px; gap: 6px 9px; }
+  .pzts-summary-meta { width: 100%; margin-left: 0; justify-content: flex-start; text-align: left; }
+  .pzts-card, .pzts-srv { padding: 10px 11px; border-radius: 14px; }
+  .pzts-srv { padding-left: 14px; }
+  .pzts-cardhead { align-items: center; }
+  .pzts-map { min-height: 178px; aspect-ratio: 16 / 9.6; }
+  .pzts-town { font-size: 8px; gap: 3px; }
+  .pzts-maptop { font-size: 7px; left: 8px; top: 6px; }
+  .pzts-mapempty { bottom: 8px; padding: 6px 8px; font-size: 9px; }
+  .pzts-legend { font-size: 9px; gap: 4px 9px; }
+  .pzts-coords, .pzts-mapnote { font-size: 9.5px; }
+  .pzts-player { padding: 6px 0; }
+  .pzts-tag { font-size: 8px; padding: 2px 5px; }
+}
+@media (max-width: 360px) {
+  .pzts-root { font-size: 12px; }
+  .pzts-summary-main b { font-size: 20px; }
+  .pzts-cardtitle { font-size: 15px; }
+  .pzts-srv-name { font-size: 13px; }
+  .pzts-meta { font-size: 10px; }
+  .pzts-map { min-height: 164px; }
+  .pzts-mapempty { width: calc(100% - 14px); font-size: 8.5px; }
+  .pzts-legend .pzts-legend-aside { margin-left: 0; width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pzts-root * { transition: none !important; animation: none !important; }
+}

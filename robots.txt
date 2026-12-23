@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://pzsite-open.surge.sh/sitemap.xml

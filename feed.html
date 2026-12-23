@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-en-title="Players' Moments | Zomboid Retirement Hub">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="玩家朋友圈：晒战绩、问路线、吐槽死亡，支持图片与视频、点赞、评论与本周幸存者榜。">
+<meta name="theme-color" content="#0c1411">
+<meta name="color-scheme" content="light">
+<title>玩家朋友圈 | 僵尸毁灭工程养老鼠服官网</title>
+<link rel="preload" as="image" href="avatar-512.jpg" type="image/jpeg" fetchpriority="high">
+<link rel="icon" type="image/jpeg" href="avatar-512.jpg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<link rel="stylesheet" href="pz-apple.css">
+<script>try{if(localStorage.getItem('pz_lang')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en');}}catch(e){}</script>
+<!-- pz-check：SEO / 分享卡 / favicon（canonical 固定主域名 pzsite-open.surge.sh；新域名仅为限流临时镜像） -->
+<link rel="canonical" href="https://pzsite-open.surge.sh/feed.html">
+<link rel="icon" href="favicon.ico" sizes="any">
+<meta property="og:title" content="玩家朋友圈 | 僵尸毁灭工程养老鼠服官网">
+<meta property="og:description" content="玩家朋友圈：晒战绩、问路线、吐槽死亡，支持图片与视频、点赞、评论与本周幸存者榜。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://pzsite-open.surge.sh/feed.html">
+<meta property="og:site_name" content="僵尸毁灭工程养老鼠服官网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://pzsite-open.surge.sh/og-cover.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="僵尸毁灭工程养老鼠服官网 · 活过这个冬天。">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="玩家朋友圈 | 僵尸毁灭工程养老鼠服官网">
+<meta name="twitter:description" content="玩家朋友圈：晒战绩、问路线、吐槽死亡，支持图片与视频、点赞、评论与本周幸存者榜。">
+<meta name="twitter:image" content="https://pzsite-open.surge.sh/og-cover.png">
+<meta name="twitter:image:alt" content="僵尸毁灭工程养老鼠服官网 · 活过这个冬天。">
+<style id="pz-splash-style">
+/* .18 启动品牌画面：内联在 head，先于页面样式/JS 生效，避免冷启动白屏。每个标签/启动仅一次（sessionStorage），页面内跳转不重放。 */
+html.pz-splash-pending{background:#08120e!important;overflow:hidden!important}
+html.pz-splash-pending body{background:transparent!important}
+html.pz-splash-pending:not(.pz-splash-leaving) body>*:not(#pz-splash){opacity:0!important;pointer-events:none!important}
+html.pz-splash-leaving body>*:not(#pz-splash){opacity:1!important;transition:opacity .32s ease!important}
+#pz-splash{display:none}
+html.pz-splash-pending #pz-splash{display:flex;position:fixed;inset:0;z-index:2147483640;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(115% 90% at 50% 0%,#244a37 0%,#122a20 48%,#08120e 100%);color:#fff8e8;padding:28px 20px calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;text-align:center;font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html.pz-splash-leaving #pz-splash{opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important}
+#pz-splash *{box-sizing:border-box}
+#pz-splash .pz-sp-snow{position:absolute;inset:-10% -10%;pointer-events:none;opacity:.7;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.3px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(230,185,85,.8) 0 1.2px,transparent 1.8px);background-size:131px 149px,197px 173px,263px 227px,331px 281px;background-position:0 0,42px 67px,91px 23px,157px 109px;animation:pz-sp-snow 16s linear infinite}
+#pz-splash .pz-sp-glow{position:absolute;width:min(74vw,520px);height:min(74vw,520px);left:50%;top:50%;transform:translate(-50%,-58%);background:radial-gradient(circle,rgba(230,185,85,.14) 0%,rgba(230,185,85,.05) 38%,transparent 68%);pointer-events:none}
+#pz-splash .pz-sp-rail{position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(90deg,#b3261e 0 26px,#1f5a3a 26px 52px,#d4a537 52px 60px);opacity:.9}
+#pz-splash .pz-sp-inner{position:relative;display:flex;flex-direction:column;align-items:center;max-width:560px;animation:pz-sp-rise .55s cubic-bezier(.2,.7,.2,1) both}
+#pz-splash .pz-sp-badge{width:clamp(76px,16vw,96px);height:clamp(76px,16vw,96px);border-radius:50%;padding:4px;background:linear-gradient(145deg,#e8c268,#8d6a23 55%,#e8c268);box-shadow:0 16px 42px rgba(0,0,0,.42),0 0 0 1px rgba(255,248,232,.12);position:relative}
+#pz-splash .pz-sp-badge img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #0d1d16}
+#pz-splash .pz-sp-badge::after{content:"";position:absolute;right:-2px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#b3261e;border:2px solid #0b1712;box-shadow:0 4px 10px rgba(0,0,0,.35);background-image:radial-gradient(circle at 50% 42%,#ffe8a8 0 2.2px,transparent 2.8px),linear-gradient(135deg,transparent 46%,#2f7a4f 47% 53%,transparent 54%)}
+#pz-splash .pz-sp-kicker{margin-top:26px;font-size:clamp(9px,1.8vw,11px);letter-spacing:.24em;font-weight:700;color:#e8c268;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+#pz-splash .pz-sp-title{margin-top:10px;font-family:"Songti SC","STSong","Noto Serif SC",Georgia,"Times New Roman",serif;font-weight:800;font-size:clamp(30px,6.8vw,52px);letter-spacing:.06em;line-height:1.15;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+#pz-splash .pz-sp-sub{margin-top:9px;font-size:clamp(11.5px,2.3vw,14px);letter-spacing:.14em;color:rgba(255,248,232,.7)}
+#pz-splash .pz-sp-bar{width:clamp(108px,26vw,168px);height:2px;margin-top:30px;border-radius:99px;background:rgba(255,248,232,.16);overflow:hidden;position:relative}
+#pz-splash .pz-sp-bar i{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,transparent,#e8c268 35%,#ffe6a6 55%,transparent);animation:pz-sp-bar 1.15s cubic-bezier(.4,0,.2,1) infinite}
+#pz-splash .pz-sp-wish{margin-top:20px;font-size:clamp(11px,2.2vw,12.5px);letter-spacing:.08em;color:rgba(255,248,232,.78)}
+#pz-splash .pz-sp-foot{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;letter-spacing:.22em;color:rgba(255,248,232,.4);text-transform:uppercase}
+#pz-splash .pz-sp-en{display:none}
+html[data-pz-splash-lang="en"] #pz-splash .pz-sp-zh{display:none}
+html[data-pz-splash-lang="en"] #pz-splash .pz-sp-en{display:inline}
+@keyframes pz-sp-rise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pz-sp-snow{from{transform:translate3d(0,-6%,0)}to{transform:translate3d(-3%,6%,0)}}
+@keyframes pz-sp-bar{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+@media (prefers-reduced-motion: reduce){#pz-splash{display:none!important}html.pz-splash-pending body>*:not(#pz-splash){opacity:1!important;pointer-events:auto!important}}
+@media (max-width:380px){#pz-splash{padding-top:22px}#pz-splash .pz-sp-kicker{margin-top:20px;letter-spacing:.16em}#pz-splash .pz-sp-bar{margin-top:24px}#pz-splash .pz-sp-wish{margin-top:16px}}
+</style>
+<script id="pz-splash-boot">
+(function(){try{
+  var d=document.documentElement;
+  var rm=false;try{rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+  var seen=false;try{seen=sessionStorage.getItem('pz_splash_seen')==='1'}catch(e){}
+  var skip=/[?&](?:nosplash=1|splash=0)(?:&|$)/.test(location.search);
+  if(rm||seen||skip||window.__PZ_NO_SPLASH__===true){window.__PZ_SPLASH={shown:false,reason:rm?'reduced-motion':seen?'seen':skip?'query':'flag'};return;}
+  try{sessionStorage.setItem('pz_splash_seen','1')}catch(e){}
+  var lang='zh';try{lang=localStorage.getItem('pz_lang')==='en'?'en':'zh'}catch(e){}
+  d.setAttribute('data-pz-splash-lang',lang);d.classList.add('pz-splash-pending');
+  var info={shown:true,reason:'first',lang:lang,startedAt:Date.now(),holdMs:420,fadeMs:280};window.__PZ_SPLASH=info;
+  var done=false,timer=null;
+  function reveal(){if(done)return;done=true;if(timer)clearTimeout(timer);info.leavingAt=Date.now();d.classList.add('pz-splash-leaving');setTimeout(function(){d.classList.remove('pz-splash-pending','pz-splash-leaving');var el=document.getElementById('pz-splash');if(el&&el.parentNode)el.parentNode.removeChild(el);info.endedAt=Date.now();info.finished=true;try{window.dispatchEvent(new CustomEvent('pz:splash-done'))}catch(e){}},280);}
+  /* 从 head 立即起算：0.62s 停留 + 0.33s 淡出 ≈ 0.95s，不因慢资源/DOMContentLoaded 拖延；2.6s 仅作最后兜底 */
+  window.addEventListener('pointerdown', function(){if(!done){info.skipped=true;reveal();}}, {capture:true,passive:true});
+  window.addEventListener('touchstart', function(){if(!done){info.skipped=true;reveal();}}, {capture:true,passive:true});
+  window.addEventListener('keydown', function(){if(!done){info.skipped=true;reveal();}}, {capture:true});
+  timer=setTimeout(reveal,420);
+  setTimeout(function(){if(!done)reveal()},2600);
+}catch(e){try{document.documentElement.classList.remove('pz-splash-pending','pz-splash-leaving')}catch(_){}}})();
+</script>
+</head>
+<body class="pz-subpage pz-subpage--feed">
+<div id="pz-splash" aria-hidden="true" data-pz-splash>
+  <div class="pz-sp-rail"></div>
+  <div class="pz-sp-snow" aria-hidden="true"></div>
+  <div class="pz-sp-glow" aria-hidden="true"></div>
+  <div class="pz-sp-inner">
+    <div class="pz-sp-badge"><img src="avatar-512.jpg" alt="" width="96" height="96" draggable="false"></div>
+    <div class="pz-sp-kicker">PROJECT ZOMBOID · KNOX COUNTY</div>
+    <div class="pz-sp-title"><span class="pz-sp-zh">养老鼠服官网</span><span class="pz-sp-en">Retirement Hub</span></div>
+    <div class="pz-sp-sub"><span class="pz-sp-zh">僵尸毁灭工程 · 养老鼠服</span><span class="pz-sp-en">Zomboid Retirement Hub</span></div>
+    <div class="pz-sp-bar" aria-hidden="true"><i></i></div>
+    <div class="pz-sp-wish"><span class="pz-sp-zh">🎄 圣诞快乐 · 活过这个冬天</span><span class="pz-sp-en">🎄 Merry Christmas · Survive the winter</span></div>
+  </div>
+  <div class="pz-sp-foot">pzsite-open.surge.sh</div>
+</div>
+
+<a class="skip-link" href="#main">跳到主要内容</a>
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4.5 12h15M13 5.5l6.5 6.5L13 18.5"/></symbol>
+  <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.3C5.8 16.4 3.5 12.7 3.5 9.3A4.8 4.8 0 0 1 12 6.2a4.8 4.8 0 0 1 8.5 3.1c0 3.4-2.3 7.1-8.5 11Z"/></symbol>
+  <symbol id="i-comment" viewBox="0 0 24 24"><path d="M20.5 11.5a7.7 7.7 0 0 1-8 7.5 9.6 9.6 0 0 1-3.2-.6L4 20l1.7-4.1a7 7 0 0 1-1.7-4.4 7.7 7.7 0 0 1 8-7.5 7.7 7.7 0 0 1 8.5 7.5Z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3 10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 6.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10" width="15" height="10" rx="2.5"/><path d="M8 10V7.5a4 4 0 0 1 8 0V10"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7.5 8 6 8-6"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3.5c.7 4.7 2.8 6.8 7.5 7.5-4.7.7-6.8 2.8-7.5 7.5-.7-4.7-2.8-6.8-7.5-7.5 4.7-.7 6.8-2.8 7.5-7.5Z"/><path d="M19 16.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3Z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="m8.6 13.4-1.6 7.8 5-2.9 5 2.9-1.6-7.8"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.6 5.6 12.8 12.8"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.5"/><path d="M5 20a7 7 0 0 1 14 0"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l.9 12.5h9.2L17.5 7M10 11v5M14 11v5"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M14.5 8l4 4-4 4M9 12h9.5"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.8-3M4 4v4h4M4 13a8 8 0 0 0 14.8 3M20 20v-4h-4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24"><path d="M5 16.5V12l2-5h10l2 5v4.5M3.5 12h17M6.5 16.5h11V20h-11zM7 16.5h.01M17 16.5h.01"/><path d="M8 7h8"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></symbol>
+  <symbol id="i-run" viewBox="0 0 24 24"><path d="M4 8h7M4 12h11M4 16h7"/><path d="m14 6 6 6-6 6"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.8c3.4 4.2 6.5 7.7 6.5 11.3a6.5 6.5 0 0 1-13 0c0-3.6 3.1-7.1 6.5-11.3Z"/><path d="M9.2 14.2a3 3 0 0 0 3 3"/></symbol>
+  <symbol id="i-skull" viewBox="0 0 24 24"><path d="M12 3a8 8 0 0 0-8 8c0 2.4 1 4 2.6 5.2.6.5 1 1.1 1 1.9V20h8.8v-1.9c0-.8.4-1.4 1-1.9C18.9 15 20 13.4 20 11a8 8 0 0 0-8-8Z"/><circle cx="9.2" cy="11.5" r="1.25" fill="currentColor" stroke="none"/><circle cx="14.8" cy="11.5" r="1.25" fill="currentColor" stroke="none"/><path d="M10.8 15.8v1.8M13.2 15.8v1.8"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 9.5h3.2L12 5.8v12.4l-4.8-3.7H4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="m3.5 11 8.5-7 8.5 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></symbol>
+  <symbol id="i-can" viewBox="0 0 24 24"><path d="M6 7.6c0-1.1 2.7-2 6-2s6 .9 6 2v9c0 1.1-2.7 2-6 2s-6-.9-6-2z"/><ellipse cx="12" cy="7.6" rx="6" ry="2"/><path d="M6 11.6c0 1.1 2.7 2 6 2s6-.9 6-2"/></symbol>
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4.1 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3a2.5 2.5 0 0 0 2.5 2.5Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.7 9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-stethoscope" viewBox="0 0 24 24"><path d="M5 2.5v5.3a4.8 4.8 0 0 0 9.6 0V2.5"/><path d="M5 2.5h1.5M13.1 2.5h1.5"/><path d="M9.8 12.6v2.9a4.3 4.3 0 0 0 8.6 0v-1.7"/><circle cx="18.4" cy="11.3" r="2.5"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5 5 13.5h5.5L10 21.5l8.5-11.5H13z"/></symbol>
+  <symbol id="i-hammer" viewBox="0 0 24 24"><path d="M15.5 3.5 20.5 8.5l-3.2 3.2-5-5z"/><path d="M13.8 8 4 17.8V20h2.2L16 10.2"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9l-3.8 3.8Z"/></symbol>
+  <symbol id="i-chef" viewBox="0 0 24 24"><path d="M6.5 13.9A4 4 0 0 1 7.4 6a5.3 5.3 0 0 1 1.1-1.6 5 5 0 0 1 7 0A5.3 5.3 0 0 1 16.6 6a4 4 0 0 1 .9 7.9V20h-11z"/><path d="M6.5 16.8h11"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M7 20h10M10 20c5.5-2.5.8-6.4 3-10"/><path d="M9.5 9.4c1.1.8 1.8 2.2 2.3 3.7-2 .4-3.5.4-4.8-.3-1.2-.6-2.3-1.9-3-4.2 2.8-.5 4.4 0 5.5.8ZM14.1 6a7 7 0 0 0-1.1 4c1.9-.1 3.3-.6 4.3-1.4 1-1 1.6-2.3 1.7-4.6-2.7.1-4 1-4.9 2Z"/></symbol>
+  <symbol id="i-medal" viewBox="0 0 24 24"><circle cx="12" cy="16" r="5.5"/><path d="m12 13.4.85 1.73 1.9.27-1.38 1.34.33 1.9L12 17.74l-1.7.9.33-1.9-1.38-1.34 1.9-.27z"/><path d="M8.5 10.8 6.2 3h4l2 6.7M15.5 10.8 17.8 3h-4l-2 6.7"/></symbol>
+</svg>
+<header class="site-header" id="siteHeader">
+  <nav class="nav" aria-label="主导航">
+    <a class="brand" href="index.html#top" aria-label="僵尸毁灭工程养老鼠服官网 首页">
+      <span class="avatar-ring brand-avatar" aria-hidden="true"><img src="avatar-512.jpg" alt="" width="512" height="512" decoding="async"></span>
+      <span class="brand-text"><span class="brand-name-full">僵尸毁灭工程养老鼠服官网</span><span class="brand-name-short">养老鼠服官网</span><span class="brand-name-mini">养老鼠服</span></span>
+      <span class="brand-note">非官方玩家站</span>
+    </a>
+    <div class="nav-links">
+      <a href="index.html#servers">服务器</a>
+      <a href="index.html#guide">生存指南</a>
+      <a href="index.html#mods">模组</a>
+<a href="guides.html" rel="noopener">攻略</a><a href="music.html" rel="noopener">音乐</a>
+      <a href="live.html" rel="noopener">实时在线</a>
+      <a href="live.html#server-map" rel="noopener">在线地图</a>
+      <a href="live.html#lookup" rel="noopener">玩家查询</a>
+      <a href="feed.html" rel="noopener">朋友圈</a>
+      <a href="shop.html" rel="noopener">商店</a>
+      <a href="stocks.html" rel="noopener">股市</a>
+      <a href="index.html#worldchat" rel="noopener">世界聊天</a>
+      <a href="#feedback" data-open-feedback>留言建议</a>
+      <a href="index.html#faq">常见问题</a>
+    </div>
+    <a class="nav-steam" href="https://store.steampowered.com/app/108600/Project_Zomboid/" target="_blank" rel="noopener noreferrer" aria-label="Steam 官方页面（在新标签页打开）">Steam 官方 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+    <div class="nav-account" id="navAccount">
+      <a class="nav-return" href="index.html"><span aria-hidden="true">←</span> 返回官网</a>
+      <button type="button" class="lang-toggle" id="langToggle" aria-label="切换到英文" title="切换语言">
+        <span class="lang-toggle-icon" aria-hidden="true">文</span><span class="lang-toggle-label" id="langToggleLabel" data-i18n-skip>EN</span>
+      </button>
+      <button type="button" class="admin-pill" id="adminNavBtn" data-admin-open hidden aria-haspopup="dialog" aria-controls="adminModal">
+        <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg><span>后台管理</span>
+      </button>
+      <button type="button" class="auth-trigger" id="authTrigger" aria-haspopup="dialog" aria-controls="authModal" aria-expanded="false">
+        <span class="auth-trigger-guest" id="authGuest">
+          <svg class="icon auth-trigger-ico" aria-hidden="true"><use href="#i-user"></use></svg>
+          <span class="auth-label-full">登录 / 注册</span><span class="auth-label-short">登录</span>
+        </span>
+        <span class="auth-trigger-user" id="authUser" hidden>
+          <span class="auth-user-avatar" id="authUserAvatar" aria-hidden="true">P</span>
+          <span class="auth-user-name" id="authUserName"></span>
+          <svg class="icon auth-user-chevron" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+        </span>
+      </button>
+      <div class="account-menu" id="accountMenu" role="menu" aria-label="我的账号" hidden>
+        <div class="account-menu-head">
+          <span class="account-menu-avatar" id="accountMenuAvatar" aria-hidden="true">P</span>
+          <div class="account-menu-id">
+            <strong id="accountMenuEmail"></strong>
+            <span id="accountMenuNick"></span>
+          </div>
+          <span class="admin-badge" id="accountAdminBadge" hidden>管理员</span>
+        </div>
+        <dl class="account-menu-meta">
+          <div><dt>绑定邮箱</dt><dd id="accountBoundEmail"></dd></div>
+          <div><dt>昵称</dt><dd id="accountNickname">—</dd></div>
+          <div><dt>游戏角色</dt><dd id="accountRoleName">—</dd></div>
+          <div><dt>注册日期</dt><dd id="accountCreatedAt"></dd></div>
+        </dl>
+        <div class="account-game" id="accountGame">
+          <div class="account-game-view" id="accountGameView">
+            <span class="account-game-label">游戏角色：</span><b id="accountGameNameInline">—</b>
+            <span class="account-game-lock" id="accountGameLock" hidden><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>已锁定</span>
+            <button type="button" class="account-game-edit" id="gameBindBtn" data-game-bind>编辑</button>
+          </div>
+          <div class="account-game-stats" aria-live="polite">
+            <div class="game-stat"><span class="game-stat-label">等级</span><b class="game-stat-value" id="accountGameLevel">Lv.1</b></div>
+            <div class="game-stat"><span class="game-stat-label">击杀僵尸</span><b class="game-stat-value" id="accountGameKills">0 只</b></div>
+            <div class="game-stat game-stat--days"><span class="game-stat-label">生存天数</span><b class="game-stat-value" id="accountGameDays">第 1 天</b></div>
+            <div class="game-stat game-stat--health"><span class="game-stat-label">感染状态</span><span class="game-health game-health--healthy" id="accountGameHealth"><i aria-hidden="true"></i><b>健康</b><small>未感染</small></span></div>
+          </div>
+          <div class="account-game-foot">
+            <button type="button" class="account-game-refresh" id="refreshGameStatsBtn"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg><span class="refresh-label">刷新游戏数据</span></button>
+            <span class="account-game-updated" id="accountGameUpdated">本机演示数据</span>
+          </div>
+          <form class="account-game-form" id="gameNameForm" hidden>
+            <div id="gameNameEditBox">
+              <div class="account-game-form-row">
+                <label class="sr-only" for="gameNameInput">游戏角色名</label>
+                <input id="gameNameInput" type="text" list="rosterNames" maxlength="24" autocomplete="nickname" placeholder="输入游戏内角色名（任意名字均可）">
+              </div>
+              <p class="auth-roster-hint account-roster-hint" data-roster-hint>填写你在游戏里的角色名。仅本机账号绑定，未校验服务器玩家表；任意名字均可，同一角色名只能绑定一个账号。</p>
+              <div class="roster-pick roster-pick--account" data-roster-target="gameNameInput" role="group" aria-label="可用游戏角色名"></div>
+              <p class="auth-roster-demo-note" data-roster-demo-note>仅本机账号绑定，未校验服务器玩家表；任意角色名均可绑定（同一角色名只能绑定一个账号）。候选角色名仅作快速填入提示；绑定后可在「我的 → 游戏角色」自助换绑或解绑。</p>
+            </div>
+            <p class="game-lock-note" id="gameNameLockNote" hidden><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>角色名可随时在「我的 → 游戏角色」自助换绑或解绑；同一角色名只能绑定一个账号。仅本机账号绑定，未校验服务器玩家表。</p>
+            <div class="account-game-edit-grid">
+              <label>等级<input id="gameLevelInput" type="number" min="1" max="999" step="1" inputmode="numeric" placeholder="Lv.1"></label>
+              <label>击杀僵尸<input id="gameKillsInput" type="number" min="0" max="999999" step="1" inputmode="numeric" placeholder="0"></label>
+              <label>生存天数<input id="gameDaysInput" type="number" min="1" max="99999" step="1" inputmode="numeric" placeholder="1"></label>
+              <label class="account-game-health-field">感染状态<select id="gameHealthInput"><option value="healthy">健康 · 未感染</option><option value="injured">受伤</option><option value="infected">已感染</option></select></label>
+            </div>
+            <div class="account-game-form-actions">
+              <button type="submit" class="btn btn-primary btn-sm">保存</button>
+              <button type="button" class="account-game-cancel" id="cancelGameNameBtn">取消</button>
+            </div>
+          </form>
+          <p class="account-game-msg" id="gameNameMsg" role="alert"></p>
+        </div>
+        <div class="account-device">
+          <span class="account-device-text"><span class="device-dot" aria-hidden="true"></span><span id="accountDeviceText">本机设备：— · 未绑定</span></span>
+          <button type="button" class="account-unbind" id="unbindDeviceBtn">解除绑定</button>
+        </div>
+        <div class="account-menu-divider"></div>
+        <button type="button" class="account-menu-item" data-orders-trigger role="menuitem">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>我的订单</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+        <button type="button" class="account-menu-item" id="accountLookupBtn" data-lookup-self role="menuitem">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>玩家查询 / 查看自己</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+        <button type="button" class="account-menu-item" data-admin-open id="accountAdminBtn" role="menuitem" hidden>
+          <span><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>后台管理</span>
+          <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+        </button>
+        <div class="account-menu-divider"></div>
+        <button type="button" class="account-menu-item account-menu-item--danger" id="logoutBtn" role="menuitem">
+          <span><svg class="icon" aria-hidden="true"><use href="#i-logout"></use></svg>退出登录</span>
+        </button>
+        <p class="account-menu-hint">退出登录会同时解除本机设备绑定。</p>
+      </div>
+    </div>
+    <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="mobileNav" aria-label="打开导航菜单">
+      <span></span><span></span>
+    </button>
+  </nav>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <nav class="mobile-nav-links" aria-label="移动端导航">
+      <a class="mobile-home-link" href="index.html"><span aria-hidden="true">←</span> 返回官网 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="index.html#servers">服务器 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="index.html#guide">生存指南 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="index.html#mods">模组 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="guides.html" rel="noopener">攻略 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="live.html" rel="noopener">实时在线 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="live.html#server-map" rel="noopener">在线地图 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="live.html#lookup" rel="noopener">玩家查询 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="feed.html" rel="noopener">朋友圈 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="shop.html" rel="noopener">商店 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="stocks.html" rel="noopener">股市 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="index.html#worldchat" rel="noopener">世界聊天 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="#feedback" data-open-feedback>留言建议 <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+      <a href="index.html#faq">FAQ <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></a>
+    </nav>
+    <button type="button" class="mobile-admin-link" data-admin-open hidden>
+      <span><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>后台管理</span>
+      <span class="admin-badge">管理员</span>
+    </button>
+    <div class="mobile-nav-foot">
+      <a class="btn btn-primary" href="https://store.steampowered.com/app/108600/Project_Zomboid/" target="_blank" rel="noopener noreferrer">Steam 官方页面 <svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></a>
+      <button type="button" class="mobile-orders" data-orders-trigger><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>我的订单</button>
+    </div>
+    <a class="mobile-app-link" href="mobile-app.html" rel="noopener">
+      <span><svg class="icon" aria-hidden="true"><use href="#i-phone"></use></svg>手机官网 / 安装手机 App</span>
+      <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+    </a>
+  </div>
+</header>
+<main id="main">
+<h1 class="pz-sr-only"><span class="zh-only">玩家朋友圈</span><span class="en-only">Player Moments</span></h1>
+<div class="submast">
+  <div class="wrap submast-in">
+    <div class="submast-copy">
+      <a class="submast-back" href="index.html"><span aria-hidden="true">←</span> 返回官网</a>
+      <p class="submast-kicker">诺克斯县 · 隔离区 · 生存档案</p>
+    </div>
+    <span class="submast-stamp" aria-hidden="true"><b>隔离区</b><span>诺克斯县 · 1993</span></span>
+  </div>
+</div>
+<!-- ============================== 06 PLAYERS' MOMENTS ============================== -->
+  <section class="section" id="feed" aria-labelledby="feed-title">
+    <div class="wrap">
+      <header class="section-head">
+        <p class="eyebrow">07 — 玩家朋友圈</p>
+        <h2 id="feed-title">玩家<span class="grad-text">朋友圈。</span></h2>
+        <p class="section-lead">晒战绩、问路线、吐槽死亡——发出来，让其他幸存者看到。</p>
+      </header>
+
+      <div class="feed-layout">
+        <div class="feed-main">
+          <div class="composer">
+            <div class="composer-top">
+              <span class="av av--me" aria-hidden="true">我</span>
+              <div class="composer-title">说点什么…<small>今天在诺克斯县过得怎么样？</small></div>
+            </div>
+            <label class="sr-only" for="postText">发布动态内容</label>
+            <textarea id="postText" maxlength="300" placeholder="今天在诺克斯县过得怎么样？…"></textarea>
+            <div class="composer-media">
+              <div class="composer-media-actions">
+                <button type="button" class="media-pick-btn" id="pickImagesBtn" aria-controls="mediaInput"><span aria-hidden="true">📷</span> 图片</button>
+                <button type="button" class="media-pick-btn" id="pickVideoBtn" aria-controls="mediaInput"><span aria-hidden="true">🎬</span> 视频</button>
+                <input type="file" id="mediaInput" class="media-input" accept="image/*,video/*" multiple hidden>
+                <span class="composer-media-hint">图片 ≤ 9 张 · 视频 1 个 · 仅本机</span>
+              </div>
+              <div class="media-status" id="mediaStatus" role="status" aria-live="polite" hidden></div>
+              <div class="media-previews" id="mediaPreviews" hidden></div>
+            </div>
+            <div class="composer-row">
+              <div class="composer-hint">
+                <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                <span>发到本机朋友圈（保存在这台设备，仅演示）</span>
+                <span class="char-count" id="postCount">0 / 300</span>
+              </div>
+              <div class="composer-actions">
+                <button type="button" class="btn btn-primary btn-sm" id="publishBtn">发布 <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg></button>
+              </div>
+            </div>
+          </div>
+
+          <div class="feed-topline">
+            <span>最新动态</span>
+            <span class="local-chip"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>仅保存在这台设备</span>
+          </div>
+          <div id="feedList"></div>
+          <noscript><p class="noscript-note">玩家朋友圈需要开启 JavaScript 才能发布、点赞与评论；内容仅保存在当前浏览器。</p></noscript>
+        </div>
+
+        <aside class="feed-side" aria-label="朋友圈侧栏">
+          <section class="leader-card" aria-labelledby="leader-title">
+            <div class="leader-head">
+              <svg class="icon" aria-hidden="true"><use href="#i-award"></use></svg>
+              <h3 id="leader-title">本周幸存者榜</h3>
+            </div>
+            <ol class="leader-list">
+              <li><span class="leader-rank">01</span><div class="leader-who"><b>@Knox老陈</b><span>活了 41 天</span></div></li>
+              <li><span class="leader-rank">02</span><div class="leader-who"><b>@河畔钓鱼佬</b><span>活了 36 天</span></div></li>
+              <li><span class="leader-rank">03</span><div class="leader-who"><b>@rosewood消防员</b><span>活了 28 天</span></div></li>
+              <li><span class="leader-rank">04</span><div class="leader-who"><b>@一个人的第七天</b><span>活了 27 天</span></div></li>
+            </ol>
+            <p class="leader-note">排行榜为本地演示数据。</p>
+          </section>
+          <section class="tips-card" aria-labelledby="tips-title">
+            <div class="tips-head">
+              <svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>
+              <h3 id="tips-title">发帖小贴士</h3>
+            </div>
+            <p>带上 <span class="hash">#新手求助</span> <span class="hash">#今日战绩</span> <span class="hash">#地图探路</span> 更容易被看到。本区为玩家自建演示，发布内容只保存在你自己的浏览器。</p>
+          </section>
+        </aside>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site-footer" id="feedback" aria-label="页脚">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand" href="index.html#top" aria-label="僵尸毁灭工程养老鼠服官网 首页">
+          <span class="avatar-ring brand-avatar" aria-hidden="true"><img src="avatar-512.jpg" alt="" width="512" height="512" decoding="async" loading="lazy"></span>
+          <span class="brand-text">僵尸毁灭工程养老鼠服官网</span>
+        </a>
+        <p>Project Zomboid 玩家自建官网 · 非官方。<br>写给诺克斯县的每一位幸存者：攻略、地图、模组、朋友，还有补给。</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>探索</h4>
+          <a href="index.html#servers">养老鼠服服务器</a>
+          <a href="index.html#guide">生存指南</a>
+          <a href="index.html#mods">模组</a>
+<a href="guides.html" rel="noopener">攻略</a><a href="music.html" rel="noopener">音乐</a>
+          <a href="live.html" rel="noopener">服务器实时在线</a>
+<a href="live.html#server-map" rel="noopener">在线地图</a>
+          <a href="feed.html" rel="noopener">玩家朋友圈</a>
+          <a href="shop.html" rel="noopener">补给商店</a>
+<a href="stocks.html" rel="noopener">诺克斯股市</a>
+<a href="index.html#worldchat" rel="noopener">世界聊天</a>
+      <a href="#feedback" data-open-feedback>留言建议</a>
+<a href="index.html#faq">常见问题</a>
+          <a href="mobile-app.html" rel="noopener">手机官网 / 安装手机 App</a>
+        </div>
+        <div class="footer-col">
+          <h4>官方</h4>
+          <a href="https://projectzomboid.com/" target="_blank" rel="noopener noreferrer">projectzomboid.com ↗</a>
+          <a href="https://store.steampowered.com/app/108600/Project_Zomboid/" target="_blank" rel="noopener noreferrer">Steam 商店页 ↗</a>
+          <a href="https://steamcommunity.com/app/108600/workshop/" target="_blank" rel="noopener noreferrer">创意工坊 ↗</a>
+          <a href="https://projectzomboid.com/blog/" target="_blank" rel="noopener noreferrer">官方博客 / 更新 ↗</a>
+        </div>
+        <div class="footer-col">
+          <h4>联系</h4>
+          <a href="mailto:3876358890@qq.com">3876358890@qq.com</a>
+          <span class="footer-note">客服 · 内容纠错 · 投稿 · 商务</span>
+          <button type="button" data-orders-trigger>我的订单 / 查单</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-credits" aria-label="站点署名">
+      <div class="credit"><span class="credit-role">开发者</span><span class="credit-name">Little · 皮皮虾</span></div>
+      <span class="credit-divider" aria-hidden="true"></span>
+        <div class="credit"><span class="credit-role">服主 / 资助</span><span class="credit-name">魔丸腐竹少年游</span></div>
+    </div>
+
+    <a class="footer-app" href="mobile-app.html" rel="noopener">
+      <span class="avatar-ring footer-app-avatar" aria-hidden="true"><img src="avatar-512.jpg" alt="" width="512" height="512" decoding="async" loading="lazy"></span>
+      <span class="footer-app-text">手机官网 / 安装手机 App · 把诺克斯县装进口袋</span>
+      <span class="footer-app-sub">pzsite-open.surge.sh/mobile-app.html · 可添加到主屏幕，长期在线</span>
+      <svg class="icon footer-app-arrow" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+    </a>
+
+    <div class="footer-downloads" aria-label="客户端下载">
+      <span class="footer-downloads-label">客户端下载</span>
+      <a class="footer-dl-btn footer-dl-btn--ios" href="ios-app.html" rel="noopener"><span class="footer-dl-ico" aria-hidden="true">🍎</span><span class="footer-dl-copy"><b>iOS App</b><small>iPhone / iPad · 安装指引</small></span><span class="footer-dl-arrow" aria-hidden="true">↗</span></a>
+      <a class="footer-dl-btn footer-dl-btn--exe footer-dl-btn--guide" href="mobile-app.html#desktop" rel="noopener"><span class="footer-dl-ico" aria-hidden="true">💻</span><span class="footer-dl-copy"><b>电脑 App · 安装指引</b><small>Edge / Chrome 安装应用 · 无需下载 exe</small></span><span class="footer-dl-arrow" aria-hidden="true">↗</span></a>
+    </div>
+    <p class="footer-served"><span class="live-pulse" aria-hidden="true"></span><span id="survivorFooterLine">本站已服务 1 位幸存者 · 本机演示统计</span></p>
+
+    <p class="footer-disclaimer"><strong>非官方玩家自建站声明：</strong>「僵尸毁灭工程养老鼠服官网」为玩家自发建立的非官方粉丝网站，与 The Indie Stone 无任何关联，也未获其授权或认可。Project Zomboid、僵尸毁灭工程 及相关名称、图像、商标归 The Indie Stone 及各自权利人所有。站内攻略、地图标注、模组推荐为玩家整理，可能存在版本差异，请以游戏内实际与官方说明为准。</p>
+    <div class="footer-bottom">
+      <span>© 2026 僵尸毁灭工程养老鼠服官网 · 玩家自建官网</span>
+      <span class="footer-bottom-right">
+      <span>开发者 Little · 皮皮虾　｜　服主：魔丸腐竹少年游</span>
+        <a class="back-top" href="index.html#top">回到顶部 ↑</a>
+      </span>
+    </div>
+  </div>
+  <div class="wrap"><p class="footer-wish">祝大家玩得开心！</p></div>
+</footer>
+<div class="auth-modal" id="authModal" hidden>
+  <div class="auth-backdrop" data-auth-close></div>
+  <div class="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="authTitle" tabindex="-1">
+    <button type="button" class="auth-close" data-auth-close aria-label="关闭登录 / 注册弹层"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <div class="auth-head">
+      <span class="avatar-ring auth-head-avatar"><img src="avatar-512.jpg" alt="" width="512" height="512" decoding="async" loading="lazy"></span>
+      <p class="auth-kicker">僵尸毁灭工程养老鼠服官网 · 账号</p>
+      <h2 id="authTitle">欢迎回到诺克斯县</h2>
+      <p class="auth-sub" id="authSub">用 QQ 邮箱 + 密码登录 / 注册。仅支持 @qq.com 邮箱，不再免密自动登录；角色名可在登录后到「我的 → 游戏角色」再绑定。</p>
+      <div class="auth-trust" aria-hidden="true"><span>邮箱绑定</span><span>游戏角色</span><span>本机演示</span></div>
+    </div>
+    <div class="auth-tabs" role="tablist" aria-label="账号操作">
+      <button type="button" class="auth-tab is-active" id="tabLogin" role="tab" aria-selected="true" aria-controls="loginForm" data-auth-tab="login">登录</button>
+      <button type="button" class="auth-tab" id="tabRegister" role="tab" aria-selected="false" aria-controls="registerForm" data-auth-tab="register">注册</button>
+    </div>
+
+    <form class="auth-form" id="loginForm" role="tabpanel" aria-labelledby="tabLogin" novalidate>
+      <div class="auth-field">
+        <label for="loginEmail">QQ 邮箱 <small>仅支持 @qq.com</small></label>
+        <input id="loginEmail" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="123456@qq.com" required>
+      </div>
+      <p class="auth-owner-hint"><span class="auth-owner-hint-badge">QQ 邮箱</span><span>仅支持 <b>QQ 邮箱（@qq.com）</b>：输入纯 QQ 号会自动补全 @qq.com；仍需输入注册时设置的密码（不再免密）。尚未注册？请先切到「注册」，用 QQ 邮箱 + 密码注册。</span></p>
+      <div class="auth-field">
+        <label for="loginPassword">密码 <small>注册时设置的密码</small></label>
+        <div class="auth-input-wrap">
+          <input id="loginPassword" name="password" type="password" autocomplete="current-password" maxlength="72" placeholder="输入密码" required>
+          <button type="button" class="pw-toggle" data-pw-toggle="loginPassword" aria-label="显示密码">显示</button>
+        </div>
+      </div>
+      <div class="auth-row">
+        <label class="auth-check"><input type="checkbox" id="loginRemember" checked><span>记住我（在此设备保持登录）</span></label>
+        <span class="auth-row-note">一个邮箱一个账号 · 本机可随时换绑</span>
+      </div>
+      <div class="auth-switch-box">
+        <p class="auth-owner-current" id="loginOwnerHint">输入 QQ 邮箱 + 密码登录；新邮箱请切到「注册」。本机可随时换用其他 QQ 邮箱登录 / 注册。</p>
+        <button type="button" class="auth-switch-btn" id="loginUnbindBtn">换账号登录（解除本机绑定）</button>
+        <p class="auth-switch-msg" id="loginSwitchMsg" role="status" hidden></p>
+      </div>
+      <p class="auth-forgot"><span><b>忘记密码？</b> 本机账号无法自助找回：请把注册用的 QQ 邮箱发给站长</span> <a href="mailto:3876358890@qq.com?subject=%E5%BF%98%E8%AE%B0%E5%AF%86%E7%A0%81%EF%BC%88%E9%BC%A0%E6%9C%8D%E7%BD%91%E7%AB%99%EF%BC%89">3876358890@qq.com</a> <span>（或群内管理员），核实后由管理员协助重置；旧版免密账号输入邮箱后可直接在登录时设置新密码。请勿在群里公开密码。</span></p>
+      <div class="auth-setpw" id="setPasswordBox" hidden>
+        <p class="auth-setpw-title">此账号需先设置密码</p>
+        <p class="auth-setpw-desc">该账号由旧版免密登录自动创建，尚未设置可用的密码。请在下方设置新密码（两次输入，至少 6 位）；设置完成后即可用 QQ 邮箱 + 密码登录。管理员账号仍受设备绑定限制。</p>
+        <div class="auth-pair">
+          <div class="auth-field">
+            <label for="setPassword1">新密码 <small>至少 6 位</small></label>
+            <div class="auth-input-wrap">
+              <input id="setPassword1" name="setPassword1" type="password" autocomplete="new-password" maxlength="72" placeholder="设置新密码，至少 6 位">
+              <button type="button" class="pw-toggle" data-pw-toggle="setPassword1" aria-label="显示密码">显示</button>
+            </div>
+          </div>
+          <div class="auth-field">
+            <label for="setPassword2">确认新密码</label>
+            <div class="auth-input-wrap">
+              <input id="setPassword2" name="setPassword2" type="password" autocomplete="new-password" maxlength="72" placeholder="再输入一次新密码">
+              <button type="button" class="pw-toggle" data-pw-toggle="setPassword2" aria-label="显示密码">显示</button>
+            </div>
+          </div>
+        </div>
+        <p class="auth-setpw-msg" id="setPasswordMsg" role="alert" aria-live="assertive"></p>
+        <div class="auth-setpw-actions">
+          <button type="button" class="btn btn-primary auth-submit" id="setPasswordSubmit" style="margin:0"><span>设置密码并登录</span></button>
+          <button type="button" class="btn auth-cancel-btn" id="setPasswordCancel">取消</button>
+        </div>
+      </div>
+      <p class="auth-msg" id="loginMsg" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn btn-primary auth-submit" id="loginSubmit"><span class="auth-submit-label">登录</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      <p class="auth-alt">还没有账号？<button type="button" class="auth-link" data-auth-tab="register">用 QQ 邮箱注册</button></p>
+    </form>
+
+    <form class="auth-form" id="registerForm" role="tabpanel" aria-labelledby="tabRegister" novalidate hidden>
+      <div class="auth-field">
+        <label for="registerEmail">QQ 邮箱 <small>仅支持 @qq.com</small></label>
+        <input id="registerEmail" name="email" type="text" inputmode="email" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="123456@qq.com" required>
+      </div>
+      <p class="auth-owner-hint"><span class="auth-owner-hint-badge">QQ 邮箱</span><span>仅支持 <b>QQ 邮箱（@qq.com）</b>：输入纯 QQ 号会自动补全 @qq.com。注册只需 QQ 邮箱 + 两次密码；<b>角色名不用现在填</b>，注册登录后到「我的 → 游戏角色」再绑定即可（任意名字）。</span></p>
+      <div class="auth-pair">
+        <div class="auth-field">
+          <label for="registerPassword">密码 <small>至少 6 位</small></label>
+          <div class="auth-input-wrap">
+            <input id="registerPassword" name="password" type="password" autocomplete="new-password" maxlength="72" placeholder="设置一个密码，至少 6 位" required>
+            <button type="button" class="pw-toggle" data-pw-toggle="registerPassword" aria-label="显示密码">显示</button>
+          </div>
+        </div>
+        <div class="auth-field">
+          <label for="registerConfirm">确认密码</label>
+          <div class="auth-input-wrap">
+            <input id="registerConfirm" name="confirm" type="password" autocomplete="new-password" maxlength="72" placeholder="再输入一次密码" required>
+            <button type="button" class="pw-toggle" data-pw-toggle="registerConfirm" aria-label="显示密码">显示</button>
+          </div>
+        </div>
+      </div>
+      <p class="auth-pw-rule">密码规则：至少 6 位；两次输入必须一致。建议使用字母 + 数字组合。</p>
+      <div class="auth-row">
+        <label class="auth-check"><input type="checkbox" id="registerRemember" checked><span>记住我（在此设备保持登录）</span></label>
+        <span class="auth-row-note">一个邮箱一个账号 · 本机可随时换绑</span>
+      </div>
+      <p class="auth-msg" id="registerMsg" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn btn-primary auth-submit" id="registerSubmit"><span class="auth-submit-label">注册并登录</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+      <p class="auth-alt">已经有账号了？<button type="button" class="auth-link" data-auth-tab="login">直接登录</button></p>
+    </form>
+
+    <div class="auth-foot">
+      <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+      <span>纯前端演示：账号、加盐密码哈希（SHA-256）与登录状态只保存在这台设备，不会上传；请勿使用你在其他网站的真实密码。登录 / 注册成功即把本机设备绑定到该邮箱。遇到问题请联系 <a href="mailto:3876358890@qq.com">3876358890@qq.com</a>。</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== ADMIN MODAL ============================== -->
+<div class="admin-modal" id="adminModal" hidden>
+  <div class="auth-backdrop" data-admin-close></div>
+  <div class="admin-dialog" role="dialog" aria-modal="true" aria-labelledby="adminTitle" tabindex="-1">
+    <button type="button" class="modal-close" data-admin-close aria-label="关闭后台管理中心"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <div class="admin-head">
+      <div class="admin-head-main">
+        <span class="admin-head-ic" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></span>
+        <div>
+          <p class="admin-kicker">后台管理中心</p>
+          <h2 id="adminTitle">后台管理中心</h2>
+        </div>
+        <span class="admin-badge">管理员</span>
+      </div>
+    </div>
+    <p class="admin-who" id="adminWho"></p>
+    <div class="admin-zones" role="tablist" aria-label="管理中心分区">
+      <button type="button" class="admin-zone is-active" id="adminZoneSite" role="tab" aria-selected="true" aria-controls="adminSiteZone">
+        <span class="admin-zone-ico" aria-hidden="true">🏛️</span>
+        <span class="admin-zone-copy"><b>官网管理区</b><small>内容 · 商品 · 订单 · 用户 · 名册 · 朋友圈 · 留言 · 开关</small></span>
+        <span class="admin-zone-chev" aria-hidden="true">›</span>
+      </button>
+      <button type="button" class="admin-zone" id="adminZoneServer" role="tab" aria-selected="false" aria-controls="adminServerZone">
+        <span class="admin-zone-ico" aria-hidden="true">🖥️</span>
+        <span class="admin-zone-copy"><b>服务器管理区</b><small>两服状态 · 一键开/关 · 在线地图与玩家 · A2S</small></span>
+        <span class="admin-zone-chev" aria-hidden="true">›</span>
+      </button>
+    </div>
+    <p class="admin-zone-desc" id="adminZoneDesc">官网管理区：管理网站内容、商品、订单、用户、名册、朋友圈、留言建议与站点开关。服务器管理在右侧分区。</p>
+    <div class="admin-top-actions">
+      <button type="button" class="admin-mini-btn admin-mini-btn--primary" id="adminOpenCatalogBtn"><svg class="icon" aria-hidden="true"><use href="#i-bag"></use></svg>商品管理</button>
+      <button type="button" class="admin-mini-btn" id="adminOpenSwitchesBtn" data-admin-goto-tab="switches"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>站点开关</button>
+      <button type="button" class="admin-mini-btn" id="adminRefreshBtn"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新数据</button>
+      <span class="admin-updated" id="adminUpdated"></span>
+    </div>
+
+    <div class="admin-tabs" role="tablist" aria-label="管理面板分区">
+      <button type="button" class="admin-tab is-active" id="adminTabOverview" role="tab" aria-selected="true" aria-controls="adminPanelOverview" data-admin-tab="overview">总览</button>
+      <button type="button" class="admin-tab" id="adminTabUsers" role="tab" aria-selected="false" aria-controls="adminPanelUsers" data-admin-tab="users">用户 <span class="tab-count" id="adminUserCount">0</span></button>
+      <button type="button" class="admin-tab" id="adminTabRoster" role="tab" aria-selected="false" aria-controls="adminPanelRoster" data-admin-tab="roster">名册 <span class="tab-count" id="adminRosterCount">0</span></button>
+      <button type="button" class="admin-tab" id="adminTabOrders" role="tab" aria-selected="false" aria-controls="adminPanelOrders" data-admin-tab="orders">订单 <span class="tab-count" id="adminOrderCount">0</span></button>
+      <button type="button" class="admin-tab" id="adminTabPosts" role="tab" aria-selected="false" aria-controls="adminPanelPosts" data-admin-tab="posts">朋友圈 <span class="tab-count" id="adminPostCount">0</span></button>
+      <button type="button" class="admin-tab" id="adminTabCodes" role="tab" aria-selected="false" aria-controls="adminPanelCodes" data-admin-tab="codes">兑换码 <span class="tab-count" id="adminCodeCount">0</span></button>
+      <button type="button" class="admin-tab" id="adminTabFeedback" role="tab" aria-selected="false" aria-controls="adminPanelFeedback" data-admin-tab="feedback">留言建议 <span class="tab-count" id="adminFeedbackCount">0</span></button>
+      <button type="button" class="admin-tab" id="adminTabSwitches" role="tab" aria-selected="false" aria-controls="adminPanelSwitches" data-admin-tab="switches">站点开关</button>
+    </div>
+    <p class="admin-tab-explain" id="adminTabExplain"></p>
+
+    <div class="admin-body">
+      <section class="admin-panel" id="adminPanelOverview" role="tabpanel" aria-labelledby="adminTabOverview" data-admin-panel="overview">
+        <div class="admin-stats" id="adminStats"></div>
+        <div class="admin-overview-extra" id="adminOverviewExtra"></div>
+      </section>
+
+      <section class="admin-panel" id="adminPanelUsers" role="tabpanel" aria-labelledby="adminTabUsers" data-admin-panel="users" hidden>
+        <div class="admin-list-head">
+          <h3>注册用户</h3>
+          <span>账号、游戏角色名与注册时间</span>
+        </div>
+        <div class="admin-users" id="adminUserList"></div>
+      </section>
+
+      <section class="admin-panel" id="adminPanelRoster" role="tabpanel" aria-labelledby="adminTabRoster" data-admin-panel="roster" hidden>
+        <div class="admin-list-head">
+          <h3>角色候选名单</h3>
+          <span>候选角色名（仅作提示）；名册校验已关闭，任意角色名均可绑定；管理员可维护候选名单</span>
+        </div>
+        <form class="roster-add-form" id="rosterAddForm">
+          <label class="sr-only" for="rosterAddInput">添加玩家角色名</label>
+          <input id="rosterAddInput" type="text" maxlength="24" autocomplete="off" placeholder="输入玩家游戏角色名…">
+          <button type="submit" class="btn btn-primary btn-sm" id="rosterAddBtn">添加玩家</button>
+        </form>
+        <p class="roster-hint">默认预置 14 个示例候选；仅作快速填入提示，不强制校验。移除候选不会锁定已绑定账号。</p>
+        <div class="admin-roster" id="adminRosterList"></div>
+      </section>
+
+      <section class="admin-panel" id="adminPanelOrders" role="tabpanel" aria-labelledby="adminTabOrders" data-admin-panel="orders" hidden>
+        <div class="admin-list-head">
+          <h3>全部订单</h3>
+          <span>读取本机 <code>pz_orders</code>，不按邮箱过滤</span>
+        </div>
+        <div class="admin-orders" id="adminOrderList"></div>
+      </section>
+
+      <section class="admin-panel" id="adminPanelPosts" role="tabpanel" aria-labelledby="adminTabPosts" data-admin-panel="posts" hidden>
+        <div class="admin-list-head">
+          <h3>朋友圈动态</h3>
+          <span>删除后同步从本机朋友圈移除</span>
+        </div>
+        <div class="admin-posts" id="adminPostList"></div>
+      </section>
+
+      <section class="admin-panel" id="adminPanelCodes" role="tabpanel" aria-labelledby="adminTabCodes" data-admin-panel="codes" hidden>
+        <div class="admin-code-panel">
+          <div>
+            <b>生成 PZ 兑换码</b>
+            <p>生成 <code>PZ-XXXX-XXXX</code> 格式的演示兑换码，记录保存在本机（<code>pz_admin_codes</code>），可复制用于群活动或演示。仅作前端演示，不会同步进商店订单或真实兑换系统。</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="generateCodeBtn"><svg class="icon" aria-hidden="true"><use href="#i-spark"></use></svg>生成兑换码</button>
+        </div>
+        <div class="admin-code-list" id="adminCodeList"></div>
+      </section>
+
+      <section class="admin-panel" id="adminPanelFeedback" role="tabpanel" aria-labelledby="adminTabFeedback" data-admin-panel="feedback" hidden>
+        <div class="admin-list-head">
+          <h3>留言建议</h3>
+          <span>来自公共留言板 ntfy · <code>pzsite_feedback</code> 与本机缓存 <code>pz_feedback_local_v1</code>；只读展示，不自动回复</span>
+        </div>
+        <div class="admin-feedback-toolbar">
+          <span class="admin-feedback-meta" id="adminFeedbackMeta" role="status" aria-live="polite">读取留言中…</span>
+          <button type="button" class="admin-mini-btn" id="adminFeedbackRefreshBtn"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新留言</button>
+        </div>
+        <div class="admin-feedback-list" id="adminFeedbackList"></div>
+        <p class="admin-switch-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>玩家通过官网左下角「留言建议」提交；公共频道消息跨设备可见，可能受 ntfy 网络影响。管理员只读查看；如需回复请回到群里联系对方。</p>
+      </section>
+
+      <section class="admin-panel" id="adminPanelSwitches" role="tabpanel" aria-labelledby="adminTabSwitches" data-admin-panel="switches" hidden>
+        <div class="admin-list-head">
+          <h3>站点开关</h3>
+          <span>仅对当前浏览器生效，不是全局服务器设置；管理员（站长邮箱 / 魔丸邮箱 863377349@qq.com / 魔丸角色 魔丸腐竹少年游）均可调整</span>
+        </div>
+        <p class="admin-panel-hint">服务器一键开 / 关、在线地图与在线玩家、A2S 数据源状态已移至顶部「服务器管理区」。</p>
+        <div class="admin-switch-grid">
+          <div class="admin-switch-card" id="adminShopSwitchCard">
+            <div class="admin-switch-head">
+              <span class="admin-switch-ico" aria-hidden="true">🛒</span>
+              <div class="admin-switch-copy"><b>游戏商店 · 玩家交易</b><small>维护时暂停购买 / 接单 / 发布挂单 / 领鼠币；商品仍可浏览，订单与背包可查看</small></div>
+              <button type="button" class="admin-toggle" id="adminShopMaintToggle" role="switch" aria-checked="true"><span class="admin-toggle-track"><span class="admin-toggle-thumb"></span></span><span class="admin-toggle-text" id="adminShopMaintText">读取中…</span></button>
+            </div>
+            <div class="admin-switch-foot"><span class="admin-switch-hint" id="adminShopMaintHint">读取中…</span><button type="button" class="admin-link-btn" id="adminShopMaintOpen" data-admin-open-catalog>打开商品管理</button></div>
+          </div>
+          <div class="admin-switch-card" id="adminStocksSwitchCard">
+            <div class="admin-switch-head">
+              <span class="admin-switch-ico" aria-hidden="true">📈</span>
+              <div class="admin-switch-copy"><b>诺克斯股市 · KNOX EXCHANGE</b><small>维护时暂停买入 / 卖出 / 撤单 / 重置；行情、K 线与盘口仍可查看</small></div>
+              <button type="button" class="admin-toggle" id="adminStocksMaintToggle" role="switch" aria-checked="true"><span class="admin-toggle-track"><span class="admin-toggle-thumb"></span></span><span class="admin-toggle-text" id="adminStocksMaintText">读取中…</span></button>
+            </div>
+            <div class="admin-switch-foot"><span class="admin-switch-hint" id="adminStocksMaintHint">读取中…</span><a class="admin-link-btn" href="stocks.html" rel="noopener">前往股市页 ↗</a></div>
+          </div>
+        </div>
+        <p class="admin-switch-note"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>本页开关写入本机 <code>pz_shop_maintenance</code> / <code>pz_stock_maintenance</code>；在新窗口或刷新页面后生效（若对应模块已加载则立即生效）。这是本机浏览器设置，不会同步给其他访客；正式全球开关需接入服务器。</p>
+      </section>
+    </div>
+
+      <div class="admin-server-zone" id="adminServerZone" role="tabpanel" aria-labelledby="adminZoneServer" hidden>
+        <div class="admin-zone-head">
+          <div>
+            <p class="admin-kicker">服务器管理</p>
+            <h3>服务器管理区</h3>
+            <p>两座服务器的实时状态、一键开 / 关（占位）、在线地图与在线玩家、A2S 数据源，以及 RCON / 模组 待接入说明。所有开关与指令仅当前浏览器 / 占位记录，真实通道由后续接入。</p>
+          </div>
+          <button type="button" class="admin-mini-btn" id="adminServerRefreshBtn"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg>刷新服务器数据</button>
+        </div>
+        <div class="admin-srv-grid" id="adminSrvGrid" aria-live="polite"><div class="admin-srv-loading">正在读取 server-status.json…</div></div>
+<div class="server-control-card" id="serverControlCard">
+          <div class="server-control-head">
+            <div>
+              <p class="server-control-kicker">诺克斯县 · 服务器控制</p>
+              <h3>服务器一键开 / 关</h3>
+              <p class="server-control-note">占位接口 <code>window.PZServerControl</code>：请求会被记录并显示「已发送指令 · 等待同步」；真实开服 / 关服通道由后续接入。</p>
+            </div>
+            <div class="server-status-wrap"><span class="server-status-label">当前状态</span><span class="server-status-badge" id="serverStatusBadge">离线</span></div>
+          </div>
+          <div class="server-control-actions">
+            <button type="button" class="server-btn server-btn--start" id="serverStartBtn">🟢 一键启动服务器</button>
+            <button type="button" class="server-btn server-btn--stop" id="serverStopBtn">🔴 一键关闭服务器</button>
+          </div>
+          <div class="server-confirm" id="serverConfirmBox" hidden>
+            <p id="serverConfirmText"></p>
+            <div class="server-confirm-actions">
+              <button type="button" class="server-confirm-yes" id="serverConfirmYes">确认</button>
+              <button type="button" class="server-confirm-no" id="serverConfirmNo">取消</button>
+            </div>
+          </div>
+          <p class="server-control-msg" id="serverControlMsg" role="status" aria-live="polite"></p>
+          <div class="server-control-log" id="serverControlLog"></div>
+        </div>
+        <div class="admin-srv-two">
+          <div class="admin-srv-panel" id="adminMapPanel">
+            <div class="admin-srv-panel-head"><span class="admin-srv-panel-ico" aria-hidden="true">🗺️</span><div><h3>在线地图 / 在线玩家</h3><p>实时在线页的在线玩家位置（只读地图 + 在线名单）；此处提供地图与实时在线入口。</p></div></div>
+            <div class="admin-srv-links">
+              <a class="admin-mini-btn admin-mini-btn--primary" href="live.html#server-map" rel="noopener">打开在线玩家地图 ↗</a>
+              <a class="admin-mini-btn" href="live.html" rel="noopener">打开实时在线页 ↗</a>
+              <a class="admin-mini-btn" href="live.html#lookup" rel="noopener">打开玩家查询 ↗</a>
+            </div>
+            <p class="admin-srv-mini-note">在线地图为只读展示：已上报坐标的玩家画在诺克斯县地图上，无坐标玩家列在「位置待接入」；当前 A2S 无坐标，需安装上报模组（players[].x / y，0–1）。</p>
+          </div>
+          <div class="admin-srv-panel" id="adminA2sPanel">
+            <div class="admin-srv-panel-head"><span class="admin-srv-panel-ico" aria-hidden="true">📡</span><div><h3>A2S 数据源状态</h3><p><code>server-status.json</code> · 约每分钟由 A2S 更新；本面板打开 / 每 30 秒自动同步。</p></div></div>
+            <div class="admin-a2s-status" id="adminA2sStatus"><span class="admin-a2s-badge">读取中…</span></div>
+            <dl class="admin-a2s-list" id="adminA2sList"><dt>数据源</dt><dd>server-status.json</dd><dt>更新时间</dt><dd>—</dd><dt>来源</dt><dd>steam-a2s</dd><dt>本页拉取</dt><dd>—</dd></dl>
+            <p class="admin-srv-mini-note" id="adminA2sNote">A2S 当前只提供昵称 / 分数 / 时长；地图、在线人数与名单来自 server-status.json。坐标需上报模组。</p>
+          </div>
+        </div>
+        <div class="admin-srv-panel admin-srv-pending">
+          <div class="admin-srv-panel-head"><span class="admin-srv-panel-ico" aria-hidden="true">🔌</span><div><h3>RCON / 模组 待接入说明</h3><p>以下为占位与接入边界，功能通道由站点维护方后续接入。</p></div></div>
+          <ul class="admin-pending-list">
+            <li><b>RCON 开 / 关服：</b>尚未接入。<code>PZServerControl.requestStart / requestStop</code> 只记录请求到 <code>pz_server_control_requests</code> 并显示「已发送指令 · 等待同步」，不会真实操作服务器。</li>
+            <li><b>玩家坐标上报模组：</b>待安装。当前 A2S 只有昵称 / 分数 / 时长；玩家需在 <code>players[]</code> 提供 <code>x</code>、<code>y</code>（0–1）才会出现在地图；否则列在「位置待接入」，不虚构位置。</li>
+            <li><b>服务器状态：</b>读取同源 <code>server-status.json</code>（A2S 定时更新）；开服日期：2 服 2026-09-14 23:50:26，1 服待补；游戏内天数按开服日估算。</li>
+            <li><b>世界聊天 / 留言建议：</b>分别使用 ntfy 公共频道 <code>pzsite_world_chat</code> / <code>pzsite_feedback</code>，不经过 RCON；受外部网络影响。</li>
+          </ul>
+        </div>
+      </div>
+
+    <div class="admin-foot">
+      <span>管理员：站长邮箱 <a href="mailto:3876358890@qq.com">3876358890@qq.com</a>、魔丸邮箱 <a href="mailto:863377349@qq.com">863377349@qq.com</a>（对应角色 <strong>魔丸腐竹少年游</strong>，与站长同权，正常密码登录/注册）、以及本机开发环境（仅 localhost / 127.0.0.1 / file://；?admin=1 不再直接授予管理员）；全部后台功能对以上管理员同等开放（本机开发环境仅在管理员设备列表为空时用于首次信任初始化，不等于免登录后台）。数据与开关只保存在当前浏览器，纯前端权限不构成真实安全边界。客服 / 联系邮箱：<a href="mailto:3876358890@qq.com">3876358890@qq.com</a>。</span>
+    </div>
+  </div>
+</div>
+
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgressBar"></span></div>
+<button type="button" class="back-top-fab" id="backTopBtn" aria-label="回到顶部" title="回到顶部" hidden><svg class="icon" aria-hidden="true"><use href="#i-arrow-up"></use></svg></button>
+
+<!-- Image lightbox for Moments -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxCaption">
+  <div class="lightbox-backdrop" data-lightbox-close></div>
+  <figure class="lightbox-inner">
+    <button type="button" class="lightbox-close" data-lightbox-close aria-label="关闭图片预览"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+    <img id="lightboxImage" src="" alt="朋友圈图片预览">
+    <figcaption class="lightbox-caption" id="lightboxCaption"></figcaption>
+  </figure>
+</div>
+
+<datalist id="rosterNames"></datalist>
+
+<!-- Login gate: a valid player character from pz_roster must be bound -->
+<div class="auth-modal game-gate" id="gameGateModal" hidden role="dialog" aria-modal="true" aria-labelledby="gameGateTitle" aria-describedby="gameGateLead">
+  <div class="auth-backdrop"></div>
+  <div class="auth-dialog" id="gameGateDialog" role="document">
+    <div class="game-gate-ic" aria-hidden="true"><svg class="icon"><use href="#i-shield"></use></svg></div>
+    <p class="game-gate-eyebrow">游戏角色</p>
+    <h2 class="game-gate-title" id="gameGateTitle">先绑定游戏角色</h2>
+    <p class="game-gate-lead" id="gameGateLead">当前账号还没有绑定游戏角色。请输入你的游戏角色名（任意名字均可），绑定后才能使用完整功能。</p>
+    <p class="game-gate-lock" id="gameGateLock" hidden></p>
+    <form class="auth-form" id="gameGateForm" novalidate>
+      <div class="auth-field">
+        <label for="gameGateInput">游戏内昵称 <small>任意名字均可</small></label>
+        <input id="gameGateInput" type="text" list="rosterNames" maxlength="24" autocomplete="nickname" placeholder="输入游戏内角色名，例如：养老鼠_阿强" required>
+        <p class="auth-roster-hint" data-roster-hint>填写你在游戏里的角色名。仅本机账号绑定，未校验服务器玩家表；任意名字均可，同一角色名只能绑定一个账号。</p>
+        <div class="roster-pick" data-roster-target="gameGateInput" role="group" aria-label="可用游戏角色名"></div>
+        <p class="auth-roster-demo-note" data-roster-demo-note>仅本机账号绑定，未校验服务器玩家表；任意角色名均可绑定（同一角色名只能绑定一个账号）。候选角色名仅作快速填入提示；绑定后可在「我的 → 游戏角色」自助换绑或解绑。</p>
+      </div>
+      <p class="auth-msg" id="gameGateMsg" role="alert" aria-live="assertive"></p>
+      <button type="submit" class="btn btn-primary auth-submit" id="gameGateSubmit"><span class="auth-submit-label">绑定并进入</span><svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+    </form>
+    <p class="game-gate-note">角色名绑定后可联系管理员解绑更换；同一角色名只能绑定一个账号。</p>
+    <div class="game-gate-foot"><button type="button" class="auth-link" id="gameGateLogout">退出登录</button><span>换一个账号登录</span></div>
+  </div>
+</div>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script src="pz-app.js" defer></script>
+<script src="pz-chat.js" defer></script>
+<script src="pz-main.js"></script>
+<script src="pz-i18n.js"></script>
+<script src="pz-admin-zones.js"></script>
+
+<script src="pz-feedback.js" defer></script>
+<script src="pz-presence.js" defer></script>
+</body>
+</html>

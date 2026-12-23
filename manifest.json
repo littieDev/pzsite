@@ -1,0 +1,50 @@
+{
+  "id": "./",
+  "name": "僵尸毁灭工程养老鼠服官网",
+  "short_name": "养老鼠服官网",
+  "description": "《僵尸毁灭工程》玩家自建官网：生存指南、地图、职业、模组推荐、联机教程与玩家社区。非官方粉丝站。安装到主屏幕，随时打开。",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "start_url": "./index.html?utm=homescreen",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone"
+  ],
+  "background_color": "#f5f5f7",
+  "theme_color": "#f5f5f7",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": [
+    "games",
+    "entertainment"
+  ],
+  "shortcuts": [
+    {
+      "name": "鼠服终端",
+      "short_name": "终端",
+      "description": "消息 · 联系人 · 动态 · 我的（仿 QQ 终端）",
+      "url": "./terminal.html?utm=shortcut",
+      "icons": [
+        {
+          "src": "./icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "prefer_related_applications": false
+}

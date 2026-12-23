@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>鼠服终端 · 养老鼠服官网</title>
+<meta name="description" content="鼠服终端：选服登录、世界聊天（支持语音转文字）、朋友圈、实时服务器与活点地图、语音房间（接入中）——养老鼠服官网玩家终端。">
+<meta name="theme-color" content="#f5efe2">
+<link rel="icon" href="favicon.ico">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="canonical" href="https://pzsite-open.surge.sh/terminal.html">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="鼠服终端 · 养老鼠服官网">
+<meta property="og:description" content="选服登录、世界聊天、朋友圈、实时服务器与活点地图——养老鼠服玩家终端。">
+<meta property="og:url" content="https://pzsite-open.surge.sh/terminal.html">
+<meta property="og:image" content="https://pzsite-open.surge.sh/og-cover.png">
+<meta property="og:site_name" content="僵尸毁灭工程养老鼠服官网">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="鼠服终端 · 养老鼠服官网">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="鼠服终端 · 养老鼠服官网">
+<meta name="twitter:description" content="鼠服终端：选服登录、世界聊天（语音转文字）、朋友圈、实时服务器与活点地图、语音房间（接入中）。">
+<meta name="twitter:image" content="https://pzsite-open.surge.sh/og-cover.png">
+<meta name="twitter:image:alt" content="鼠服终端 · 养老鼠服官网">
+<link rel="stylesheet" href="pz-apple.css">
+<link rel="stylesheet" href="pz-terminal.css">
+<link rel="stylesheet" href="pz-terminal-servers.css">
+<script>try{if(localStorage.getItem('pz_lang')==='en'){document.documentElement.lang='en';document.documentElement.classList.add('lang-en');}}catch(e){}</script>
+<style id="pz-splash-style">
+/* .18 启动品牌画面：内联在 head，先于页面样式/JS 生效，避免冷启动白屏。每个标签/启动仅一次（sessionStorage），页面内跳转不重放。 */
+html.pz-splash-pending{background:#08120e!important;overflow:hidden!important}
+html.pz-splash-pending body{background:transparent!important}
+html.pz-splash-pending:not(.pz-splash-leaving) body>*:not(#pz-splash){opacity:0!important;pointer-events:none!important}
+html.pz-splash-leaving body>*:not(#pz-splash){opacity:1!important;transition:opacity .32s ease!important}
+#pz-splash{display:none}
+html.pz-splash-pending #pz-splash{display:flex;position:fixed;inset:0;z-index:2147483640;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(115% 90% at 50% 0%,#244a37 0%,#122a20 48%,#08120e 100%);color:#fff8e8;padding:28px 20px calc(22px + env(safe-area-inset-bottom,0px));box-sizing:border-box;text-align:center;font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+html.pz-splash-leaving #pz-splash{opacity:0!important;transition:opacity .28s ease!important;pointer-events:none!important}
+#pz-splash *{box-sizing:border-box}
+#pz-splash .pz-sp-snow{position:absolute;inset:-10% -10%;pointer-events:none;opacity:.7;background-image:radial-gradient(circle,rgba(255,255,255,.95) 0 1.3px,transparent 1.8px),radial-gradient(circle,rgba(255,255,255,.7) 0 1px,transparent 1.5px),radial-gradient(circle,rgba(255,255,255,.8) 0 1.6px,transparent 2.2px),radial-gradient(circle,rgba(230,185,85,.8) 0 1.2px,transparent 1.8px);background-size:131px 149px,197px 173px,263px 227px,331px 281px;background-position:0 0,42px 67px,91px 23px,157px 109px;animation:pz-sp-snow 16s linear infinite}
+#pz-splash .pz-sp-glow{position:absolute;width:min(74vw,520px);height:min(74vw,520px);left:50%;top:50%;transform:translate(-50%,-58%);background:radial-gradient(circle,rgba(230,185,85,.14) 0%,rgba(230,185,85,.05) 38%,transparent 68%);pointer-events:none}
+#pz-splash .pz-sp-rail{position:absolute;left:0;right:0;top:0;height:4px;background:repeating-linear-gradient(90deg,#b3261e 0 26px,#1f5a3a 26px 52px,#d4a537 52px 60px);opacity:.9}
+#pz-splash .pz-sp-inner{position:relative;display:flex;flex-direction:column;align-items:center;max-width:560px;animation:pz-sp-rise .55s cubic-bezier(.2,.7,.2,1) both}
+#pz-splash .pz-sp-badge{width:clamp(76px,16vw,96px);height:clamp(76px,16vw,96px);border-radius:50%;padding:4px;background:linear-gradient(145deg,#e8c268,#8d6a23 55%,#e8c268);box-shadow:0 16px 42px rgba(0,0,0,.42),0 0 0 1px rgba(255,248,232,.12);position:relative}
+#pz-splash .pz-sp-badge img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%;border:2px solid #0d1d16}
+#pz-splash .pz-sp-badge::after{content:"";position:absolute;right:-2px;bottom:-4px;width:26px;height:26px;border-radius:50%;background:#b3261e;border:2px solid #0b1712;box-shadow:0 4px 10px rgba(0,0,0,.35);background-image:radial-gradient(circle at 50% 42%,#ffe8a8 0 2.2px,transparent 2.8px),linear-gradient(135deg,transparent 46%,#2f7a4f 47% 53%,transparent 54%)}
+#pz-splash .pz-sp-kicker{margin-top:26px;font-size:clamp(9px,1.8vw,11px);letter-spacing:.24em;font-weight:700;color:#e8c268;text-transform:uppercase;font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+#pz-splash .pz-sp-title{margin-top:10px;font-family:"Songti SC","STSong","Noto Serif SC",Georgia,"Times New Roman",serif;font-weight:800;font-size:clamp(30px,6.8vw,52px);letter-spacing:.06em;line-height:1.15;text-shadow:0 3px 18px rgba(0,0,0,.35)}
+#pz-splash .pz-sp-sub{margin-top:9px;font-size:clamp(11.5px,2.3vw,14px);letter-spacing:.14em;color:rgba(255,248,232,.7)}
+#pz-splash .pz-sp-bar{width:clamp(108px,26vw,168px);height:2px;margin-top:30px;border-radius:99px;background:rgba(255,248,232,.16);overflow:hidden;position:relative}
+#pz-splash .pz-sp-bar i{display:block;height:100%;width:42%;border-radius:99px;background:linear-gradient(90deg,transparent,#e8c268 35%,#ffe6a6 55%,transparent);animation:pz-sp-bar 1.15s cubic-bezier(.4,0,.2,1) infinite}
+#pz-splash .pz-sp-wish{margin-top:20px;font-size:clamp(11px,2.2vw,12.5px);letter-spacing:.08em;color:rgba(255,248,232,.78)}
+#pz-splash .pz-sp-foot{position:absolute;left:0;right:0;bottom:calc(18px + env(safe-area-inset-bottom,0px));font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:10px;letter-spacing:.22em;color:rgba(255,248,232,.4);text-transform:uppercase}
+#pz-splash .pz-sp-en{display:none}
+html[data-pz-splash-lang="en"] #pz-splash .pz-sp-zh{display:none}
+html[data-pz-splash-lang="en"] #pz-splash .pz-sp-en{display:inline}
+@keyframes pz-sp-rise{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pz-sp-snow{from{transform:translate3d(0,-6%,0)}to{transform:translate3d(-3%,6%,0)}}
+@keyframes pz-sp-bar{0%{transform:translateX(-110%)}100%{transform:translateX(310%)}}
+@media (prefers-reduced-motion: reduce){#pz-splash{display:none!important}html.pz-splash-pending body>*:not(#pz-splash){opacity:1!important;pointer-events:auto!important}}
+@media (max-width:380px){#pz-splash{padding-top:22px}#pz-splash .pz-sp-kicker{margin-top:20px;letter-spacing:.16em}#pz-splash .pz-sp-bar{margin-top:24px}#pz-splash .pz-sp-wish{margin-top:16px}}
+</style>
+<script id="pz-splash-boot">
+(function(){try{
+  var d=document.documentElement;
+  var rm=false;try{rm=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)}catch(e){}
+  var seen=false;try{seen=sessionStorage.getItem('pz_splash_seen')==='1'}catch(e){}
+  var skip=/[?&](?:nosplash=1|splash=0)(?:&|$)/.test(location.search);
+  if(rm||seen||skip||window.__PZ_NO_SPLASH__===true){window.__PZ_SPLASH={shown:false,reason:rm?'reduced-motion':seen?'seen':skip?'query':'flag'};return;}
+  try{sessionStorage.setItem('pz_splash_seen','1')}catch(e){}
+  var lang='zh';try{lang=localStorage.getItem('pz_lang')==='en'?'en':'zh'}catch(e){}
+  d.setAttribute('data-pz-splash-lang',lang);d.classList.add('pz-splash-pending');
+  var info={shown:true,reason:'first',lang:lang,startedAt:Date.now(),holdMs:420,fadeMs:280};window.__PZ_SPLASH=info;
+  var done=false,timer=null;
+  function reveal(){if(done)return;done=true;if(timer)clearTimeout(timer);info.leavingAt=Date.now();d.classList.add('pz-splash-leaving');setTimeout(function(){d.classList.remove('pz-splash-pending','pz-splash-leaving');var el=document.getElementById('pz-splash');if(el&&el.parentNode)el.parentNode.removeChild(el);info.endedAt=Date.now();info.finished=true;try{window.dispatchEvent(new CustomEvent('pz:splash-done'))}catch(e){}},280);}
+  /* 从 head 立即起算：0.62s 停留 + 0.33s 淡出 ≈ 0.95s，不因慢资源/DOMContentLoaded 拖延；2.6s 仅作最后兜底 */
+  window.addEventListener('pointerdown', function(){if(!done){info.skipped=true;reveal();}}, {capture:true,passive:true});
+  window.addEventListener('touchstart', function(){if(!done){info.skipped=true;reveal();}}, {capture:true,passive:true});
+  window.addEventListener('keydown', function(){if(!done){info.skipped=true;reveal();}}, {capture:true});
+  timer=setTimeout(reveal,420);
+  setTimeout(function(){if(!done)reveal()},2600);
+}catch(e){try{document.documentElement.classList.remove('pz-splash-pending','pz-splash-leaving')}catch(_){}}})();
+</script>
+</head>
+<body class="term-page">
+<div id="pz-splash" aria-hidden="true" data-pz-splash>
+  <div class="pz-sp-rail"></div>
+  <div class="pz-sp-snow" aria-hidden="true"></div>
+  <div class="pz-sp-glow" aria-hidden="true"></div>
+  <div class="pz-sp-inner">
+    <div class="pz-sp-badge"><img src="avatar-512.jpg" alt="" width="96" height="96" draggable="false"></div>
+    <div class="pz-sp-kicker">PROJECT ZOMBOID · KNOX COUNTY</div>
+    <div class="pz-sp-title"><span class="pz-sp-zh">养老鼠服官网</span><span class="pz-sp-en">Retirement Hub</span></div>
+    <div class="pz-sp-sub"><span class="pz-sp-zh">僵尸毁灭工程 · 养老鼠服</span><span class="pz-sp-en">Zomboid Retirement Hub</span></div>
+    <div class="pz-sp-bar" aria-hidden="true"><i></i></div>
+    <div class="pz-sp-wish"><span class="pz-sp-zh">🎄 圣诞快乐 · 活过这个冬天</span><span class="pz-sp-en">🎄 Merry Christmas · Survive the winter</span></div>
+  </div>
+  <div class="pz-sp-foot">pzsite-open.surge.sh</div>
+</div>
+
+<a class="term-skip" href="#termRoot">跳到主要内容</a>
+<div id="termRoot" tabindex="-1"></div>
+<div id="termToast" class="term-toast" role="status" aria-live="polite"></div>
+<div id="termLightbox" class="term-lightbox" hidden role="dialog" aria-modal="true" aria-label="图片预览">
+  <button type="button" class="term-lightbox-close" id="termLightboxClose" aria-label="关闭预览">×</button>
+  <img id="termLightboxImg" alt="">
+</div>
+<script>window.PZ_SHOP_API_ONLY = true;</script>
+<script src="pz-terminal.js" defer></script>
+<script src="pz-main.js" defer></script>
+<script src="pz-app.js" data-pz-api-only="1" defer></script>
+<script src="pz-terminal-servers.js" defer></script>
+<script src="pz-delivery.js" defer></script>
+<script src="pz-presence.js" defer></script>
+<script src="pz-live-push.js" defer></script>
+</body>
+</html>

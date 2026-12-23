@@ -1,0 +1,50 @@
+name: Publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: surge-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: publish
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Preview on Surge (PR only)
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: |
+          set -o pipefail
+          npx --yes surge@latest . pzsite.surge.sh --preview | tee surge-preview.log
+
+      - name: Comment preview URL
+        if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          url=$(grep -Eo 'https://[^ ]+\.surge\.sh[^ ]*' surge-preview.log | tail -n 1 || true)
+          echo "Preview: $url"
+          if [ -n "$url" ]; then gh pr comment "$PR" --body "预览：$url"; fi
+
+      - name: Publish production
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          SURGE_TOKEN: ${{ secrets.SURGE_TOKEN }}
+        run: npx --yes surge@latest . pzsite.surge.sh

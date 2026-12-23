@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://pzsite-open.surge.sh/</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>1.0</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/terminal.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/live.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/guides.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/shop.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/feed.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/stocks.html</loc><lastmod>2026-12-23</lastmod><changefreq>daily</changefreq><priority>0.7</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/mobile-app.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/ios-app.html</loc><lastmod>2026-12-23</lastmod><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://pzsite-open.surge.sh/music.html</loc><lastmod>2026-12-23</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>
+</urlset>

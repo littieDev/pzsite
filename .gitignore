@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.swp
+.surge/
+PZ-Bridge-Setup.exe
+PZ养老鼠服官网.exe
+

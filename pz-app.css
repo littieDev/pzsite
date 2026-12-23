@@ -1,0 +1,940 @@
+/* ==========================================================================
+   僵尸毁灭工程养老鼠服官网 · App 安装层样式
+   --------------------------------------------------------------------------
+   由 pz-app.js 注入到两个 Shadow DOM 宿主中（#pz-install-bar / #pz-install-root），
+   不受站点全局 CSS 影响，也不会污染站点样式；与新版 Apple 浅色官网同一套语言：
+   #f5f5f7 / #1d1d1f / #0071e3 + 毛玻璃 + 药丸按钮。
+   ========================================================================== */
+
+:host {
+  all: initial;
+  display: block;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+:host([hidden]) { display: none !important; }
+
+.pz-bar,
+.pz-root {
+  --pz-ink: #1d1d1f;
+  --pz-ink-2: #424245;
+  --pz-muted: #6e6e73;
+  --pz-muted-2: #86868b;
+  --pz-bg: #f5f5f7;
+  --pz-line: rgba(0, 0, 0, .08);
+  --pz-blue: #0071e3;
+  --pz-blue-hover: #0077ed;
+  --pz-blue-soft: rgba(0, 113, 227, .1);
+  --pz-ease: cubic-bezier(.22, .61, .36, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: var(--pz-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.pz-bar *,
+.pz-bar *::before,
+.pz-bar *::after,
+.pz-root *,
+.pz-root *::before,
+.pz-root *::after { box-sizing: border-box; }
+
+.pz-bar [hidden],
+.pz-root [hidden] { display: none !important; }
+
+/* 用 :where() 把 reset 的优先级降到 0，避免盖掉下面各按钮自己的背景/颜色 */
+:where(.pz-bar, .pz-root) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  text-align: inherit;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pz-root a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.pz-bar img,
+.pz-root img { display: block; max-width: 100%; }
+.pz-bar svg,
+.pz-root svg { display: block; }
+.pz-bar :focus-visible,
+.pz-root :focus-visible { outline: 2px solid var(--pz-blue); outline-offset: 3px; }
+
+/* ==========================================================================
+   1. 顶部安装提示条（in-flow，位于 <header> 上方；不遮挡、不 fixed）
+   ========================================================================== */
+.pz-bar {
+  position: relative;
+  z-index: 10;
+  width: 100%;
+  color: var(--pz-ink);
+  background: linear-gradient(180deg, rgba(255, 255, 255, .97) 0%, rgba(252, 252, 254, .93) 100%);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid rgba(0, 0, 0, .075);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .7) inset, 0 6px 22px rgba(0, 0, 0, .035);
+  animation: pz-bar-in .42s var(--pz-ease) backwards;
+}
+.pz-bar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(0, 113, 227, .34) 22%, rgba(94, 92, 230, .34) 50%, rgba(255, 55, 95, .3) 78%, transparent 100%);
+  pointer-events: none;
+}
+.pz-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  max-width: 1236px;
+  min-height: 54px;
+  margin: 0 auto;
+  padding: 8px 28px;
+}
+.pz-bar-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 11px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 2px 9px rgba(0, 0, 0, .17), 0 0 0 1px rgba(0, 0, 0, .06);
+}
+.pz-bar-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.pz-bar-copy strong {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -.005em;
+  color: var(--pz-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pz-bar-copy span {
+  display: block;
+  font-size: 11.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--pz-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pz-bar-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--pz-blue);
+  color: #fff !important;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 3px 10px rgba(0, 113, 227, .24);
+  transition: background .2s, transform .2s var(--pz-ease), box-shadow .2s;
+}
+.pz-bar-cta:hover { background: var(--pz-blue-hover); box-shadow: 0 5px 14px rgba(0, 113, 227, .3); }
+.pz-bar-cta:active { transform: scale(.96); }
+.pz-bar-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--pz-muted);
+  transition: background .2s, color .2s;
+}
+.pz-bar-close svg { width: 13px; height: 13px; }
+.pz-bar-close:hover { background: rgba(0, 0, 0, .06); color: var(--pz-ink); }
+.pz-bar-close:active { background: rgba(0, 0, 0, .1); }
+
+/* ==========================================================================
+   2. 右下角悬浮安装按钮
+   ========================================================================== */
+.pz-fab {
+  position: fixed;
+  right: max(14px, env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 150; /* 低于 sticky header(200)、#toast(500) 与商店弹层，高于正文 */
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  max-width: calc(100vw - 24px);
+  height: 48px;
+  padding: 6px 12px 6px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(0, 0, 0, .085);
+  background: rgba(255, 255, 255, .88);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  backdrop-filter: saturate(180%) blur(22px);
+  color: var(--pz-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, .17), 0 3px 9px rgba(0, 0, 0, .07), 0 1px 0 rgba(255, 255, 255, .95) inset;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .28s var(--pz-ease), box-shadow .28s var(--pz-ease), border-color .2s, background .2s, opacity .25s var(--pz-ease), visibility .25s;
+  animation: pz-fab-in .55s var(--pz-ease) .25s backwards;
+}
+.pz-fab:hover {
+  transform: translateY(-2px);
+  border-color: rgba(0, 113, 227, .26);
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .2), 0 5px 13px rgba(0, 0, 0, .08), 0 1px 0 rgba(255, 255, 255, .95) inset;
+}
+.pz-fab:active { transform: translateY(0) scale(.97); }
+.pz-fab-icon {
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .2), 0 0 0 1px rgba(0, 0, 0, .06);
+}
+.pz-fab-label {
+  display: block;
+  padding-top: 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pz-fab-go {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  margin-left: 1px;
+  border-radius: 50%;
+  background: var(--pz-blue-soft);
+  color: var(--pz-blue);
+  transition: background .2s, transform .25s var(--pz-ease);
+}
+.pz-fab-go svg { width: 12px; height: 12px; }
+.pz-fab:hover .pz-fab-go { background: rgba(0, 113, 227, .16); transform: translateY(1px); }
+
+/* 手机窄屏上顶栏在视口内时暂隐 FAB（由 pz-app.js 的 syncFabVisibility 切换），避免首屏两个安装入口、遮住正文 */
+.pz-root.pz-fab-deferred .pz-fab {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translateY(12px) scale(.96);
+}
+
+/* ==========================================================================
+   3. 安装指引弹层（桌面居中卡片 / 手机底部抽屉）
+   ========================================================================== */
+.pz-guide {
+  position: fixed;
+  inset: 0;
+  /* 高于 pz-delivery 的弹层(2147483000)与左下订单悬浮钮(2147482000)、账号弹层(1000)、toast(500)；
+     仅低于 pz-delivery 的瞬时 toast(2147483600)。FAB 本身是 150，远低于商店/账号弹层。 */
+  z-index: 2147483500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 22px;
+  -webkit-tap-highlight-color: transparent;
+}
+.pz-guide-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(14, 14, 18, .4);
+  -webkit-backdrop-filter: saturate(120%) blur(10px);
+  backdrop-filter: saturate(120%) blur(10px);
+  animation: pz-fade .3s var(--pz-ease) both;
+}
+.pz-sheet {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: min(468px, 100%);
+  max-height: min(90dvh, 800px);
+  overflow: hidden;
+  color: var(--pz-ink);
+  background: #fff;
+  border-radius: 28px;
+  box-shadow: 0 36px 100px rgba(0, 0, 0, .3), 0 4px 16px rgba(0, 0, 0, .1), 0 0 0 1px rgba(0, 0, 0, .04);
+  animation: pz-sheet-in .38s var(--pz-ease) both;
+}
+.pz-sheet-grab {
+  display: none;
+  flex: none;
+  width: 38px;
+  height: 4px;
+  margin: 9px auto 0;
+  border-radius: 999px;
+  background: #d2d2d7;
+}
+.pz-sheet-close {
+  position: absolute;
+  top: 13px;
+  right: 13px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  color: var(--pz-ink-2);
+  background: rgba(0, 0, 0, .055);
+  transition: background .2s, color .2s, transform .2s;
+}
+.pz-sheet-close svg { width: 12px; height: 12px; }
+.pz-sheet-close:hover { background: rgba(0, 0, 0, .095); color: #000; }
+.pz-sheet-close:active { transform: scale(.93); }
+
+.pz-sheet-scroll {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding: 30px 30px 26px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, .18) transparent;
+}
+.pz-sheet-scroll::-webkit-scrollbar { width: 6px; }
+.pz-sheet-scroll::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, .16); border-radius: 99px; }
+
+.pz-hero {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  padding-right: 30px;
+  min-width: 0;
+}
+.pz-hero-icon {
+  flex: none;
+  width: 62px;
+  height: 62px;
+  border-radius: 17px;
+  object-fit: cover;
+  background: #fff;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, .2), 0 2px 6px rgba(0, 0, 0, .08), 0 0 0 1px rgba(0, 0, 0, .05);
+}
+.pz-hero-copy { min-width: 0; }
+.pz-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 5px;
+  color: var(--pz-blue);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: .08em;
+}
+.pz-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--pz-blue);
+  box-shadow: 0 0 0 3px rgba(0, 113, 227, .12);
+}
+.pz-hero h2 {
+  margin: 0;
+  color: #000;
+  font-size: clamp(22px, 5.6vw, 26px);
+  font-weight: 700;
+  line-height: 1.16;
+  letter-spacing: -.035em;
+  word-break: keep-all;
+}
+.pz-sheet-lead {
+  margin: 13px 0 0;
+  color: var(--pz-muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+.pz-sheet-lead strong { color: var(--pz-ink); font-weight: 600; }
+
+.pz-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 14px 0 2px;
+  padding: 10px 12px;
+  border: 1px solid rgba(168, 116, 22, .18);
+  border-radius: 14px;
+  background: #fff8ea;
+  color: #76561c;
+  font-size: 12px;
+  line-height: 1.65;
+}
+.pz-note svg { flex: none; width: 15px; height: 15px; margin-top: 2px; }
+
+.pz-steps {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.pz-step {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  padding: 14px 0;
+  border-top: 1px solid rgba(0, 0, 0, .065);
+}
+.pz-step:first-child { border-top: 0; padding-top: 8px; }
+.pz-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  margin-top: 1px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #0071e3 0%, #5e5ce6 100%);
+  color: #fff;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  box-shadow: 0 4px 10px rgba(0, 113, 227, .22);
+}
+.pz-step-title {
+  margin: 0 0 3px;
+  color: var(--pz-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.48;
+  letter-spacing: -.012em;
+}
+.pz-step-desc {
+  margin: 0;
+  color: var(--pz-muted);
+  font-size: 12.8px;
+  line-height: 1.74;
+}
+.pz-kbd {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  margin: 0 1px;
+  padding: 1px 7px;
+  border: 1px solid rgba(0, 0, 0, .085);
+  border-radius: 7px;
+  background: #f5f5f7;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, .04);
+  color: var(--pz-ink);
+  font-size: 11.8px;
+  font-weight: 600;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: baseline;
+}
+.pz-kbd svg {
+  display: inline-block;
+  width: 13px;
+  height: 13px;
+  vertical-align: -2px;
+}
+.pz-arrow {
+  display: inline-block;
+  margin: 0 2px;
+  color: var(--pz-muted-2);
+  font-weight: 500;
+}
+.pz-strong { color: var(--pz-ink-2); font-weight: 600; }
+
+/* 桌面端：二维码扫码卡片 */
+.pz-qr-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+  padding: 15px;
+  border: 1px solid rgba(0, 0, 0, .045);
+  border-radius: 22px;
+  background: #f5f5f7;
+}
+.pz-qr-tile {
+  flex: none;
+  padding: 8px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, .09), 0 0 0 1px rgba(0, 0, 0, .04);
+}
+.pz-qr-tile img { width: 142px; height: 142px; border-radius: 8px; }
+.pz-qr-copy { min-width: 0; }
+.pz-qr-copy h3 {
+  margin: 0 0 4px;
+  color: var(--pz-ink);
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: -.012em;
+}
+.pz-qr-copy p {
+  margin: 0;
+  color: var(--pz-muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+.pz-url {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: rgba(0, 0, 0, .045);
+  color: var(--pz-ink-2);
+  font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.5;
+  word-break: break-all;
+}
+.pz-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 9px;
+  min-height: 30px;
+  padding: 5px 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--pz-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  transition: background .2s, border-color .2s, transform .2s;
+}
+.pz-copy:hover { background: #f5f5f7; border-color: #bdbdc3; }
+.pz-copy:active { transform: scale(.97); }
+.pz-copy svg { width: 12px; height: 12px; }
+.pz-copy.is-done { border-color: rgba(0, 113, 227, .3); background: #eef6ff; color: var(--pz-blue); }
+
+/* 弹层底部操作 */
+.pz-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+.pz-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 46px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  cursor: pointer;
+  transition: background .2s, box-shadow .2s, transform .2s var(--pz-ease), color .2s;
+}
+.pz-btn svg { width: 14px; height: 14px; flex: none; }
+.pz-btn:active { transform: scale(.985); }
+.pz-btn-primary {
+  background: var(--pz-blue);
+  color: #fff !important;
+  box-shadow: 0 6px 18px rgba(0, 113, 227, .25);
+}
+.pz-btn-primary:hover { background: var(--pz-blue-hover); box-shadow: 0 9px 24px rgba(0, 113, 227, .3); }
+.pz-btn-ghost {
+  min-height: 40px;
+  padding: 8px 16px;
+  background: transparent;
+  color: var(--pz-blue) !important;
+  font-size: 13px;
+}
+.pz-btn-ghost:hover { background: rgba(0, 113, 227, .07); }
+.pz-footnote {
+  margin: 10px 0 0;
+  color: var(--pz-muted-2);
+  font-size: 11px;
+  line-height: 1.65;
+  text-align: center;
+}
+
+/* ==========================================================================
+   4. 响应式：手机底部抽屉
+   ========================================================================== */
+@media (max-width: 640px) {
+  .pz-bar-inner {
+    gap: 9px;
+    min-height: 50px;
+    padding: 7px 12px 7px 14px;
+  }
+  .pz-bar-icon { width: 32px; height: 32px; border-radius: 10px; }
+  .pz-bar-copy strong { font-size: 13px; }
+  .pz-bar-copy span { font-size: 11px; }
+  .pz-bar-cta { min-height: 32px; padding: 6px 13px; font-size: 12px; }
+  .pz-bar-close { width: 30px; height: 30px; }
+
+  .pz-fab {
+    right: max(10px, env(safe-area-inset-right, 0px));
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    height: 46px;
+    gap: 8px;
+    padding: 5px 12px 5px 6px;
+    font-size: 13px;
+  }
+  .pz-fab-icon { width: 32px; height: 32px; border-radius: 9px; }
+  .pz-fab-go { width: 22px; height: 22px; }
+
+  .pz-guide { align-items: flex-end; padding: 0; }
+  .pz-sheet {
+    width: 100%;
+    max-width: 560px;
+    max-height: 91dvh;
+    border-radius: 26px 26px 0 0;
+    animation: pz-sheet-up .42s var(--pz-ease) both;
+    box-shadow: 0 -18px 60px rgba(0, 0, 0, .22), 0 -2px 10px rgba(0, 0, 0, .06);
+  }
+  .pz-sheet-grab { display: block; }
+  .pz-sheet-close { top: 12px; right: 11px; }
+  .pz-sheet-scroll { padding: 14px 20px calc(20px + env(safe-area-inset-bottom, 0px)); }
+  .pz-hero { gap: 13px; padding-right: 32px; }
+  .pz-hero-icon { width: 56px; height: 56px; border-radius: 15px; }
+  .pz-hero h2 { font-size: clamp(21px, 5.8vw, 25px); }
+  .pz-sheet-lead { margin-top: 11px; font-size: 12.8px; }
+  .pz-step { gap: 11px; padding: 13px 0; }
+  .pz-step-title { font-size: 14px; }
+  .pz-step-desc { font-size: 12.6px; line-height: 1.72; }
+  .pz-actions { margin-top: 16px; }
+  .pz-btn { min-height: 48px; font-size: 14.5px; }
+}
+
+@media (max-width: 380px) {
+  .pz-bar-inner { padding-left: 11px; padding-right: 9px; gap: 8px; }
+  .pz-bar-copy strong { font-size: 12.5px; }
+  .pz-bar-copy span { font-size: 10.5px; }
+  .pz-bar-cta { padding: 6px 11px; font-size: 11.5px; }
+  .pz-sheet-scroll { padding-left: 17px; padding-right: 17px; }
+  .pz-hero { gap: 11px; padding-right: 30px; }
+  .pz-hero-icon { width: 50px; height: 50px; border-radius: 14px; }
+  .pz-hero h2 { font-size: 20px; }
+  .pz-step { grid-template-columns: 26px minmax(0, 1fr); gap: 10px; }
+  .pz-num { width: 26px; height: 26px; font-size: 12px; }
+}
+
+@media (max-height: 560px) and (min-width: 641px) {
+  .pz-sheet { max-height: 94dvh; }
+  .pz-sheet-scroll { padding-top: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pz-bar,
+  .pz-fab,
+  .pz-guide-backdrop,
+  .pz-sheet { animation: none !important; }
+  .pz-fab,
+  .pz-fab-go,
+  .pz-btn,
+  .pz-bar-cta,
+  .pz-copy,
+  .pz-sheet-close { transition: none !important; }
+}
+
+@keyframes pz-bar-in {
+  from { opacity: 0; transform: translateY(-9px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pz-fab-in {
+  from { opacity: 0; transform: translateY(14px) scale(.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pz-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes pz-sheet-in {
+  from { opacity: 0; transform: translateY(18px) scale(.975); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes pz-sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+/* ==========================================================================
+   7. App 独立窗口刷新条（standalone / iOS WebClip）：
+      仅已安装 App 注入；in-flow 位于站点 header 之上（不遮挡、不 fixed），
+      左侧 App 标识 + 右侧「刷新 / Refresh」按钮（≥44px 可点）+ 底部「已刷新」toast。
+      普通浏览器不注入（站点自带刷新按钮由 pz-design 提供）。
+   ========================================================================== */
+.pz-appbar-root {
+  --pz-ink: #1d1d1f;
+  --pz-muted: #6e6e73;
+  --pz-line: rgba(29, 29, 31, .14);
+  --pz-accent: #3f5d4a;
+  --pz-ease: cubic-bezier(.22, .61, .36, 1);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  color: var(--pz-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+.pz-appbar-root *,
+.pz-appbar-root *::before,
+.pz-appbar-root *::after { box-sizing: border-box; }
+.pz-appbar-root [hidden] { display: none !important; }
+:where(.pz-appbar-root) button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.pz-appbar-root img,
+.pz-appbar-root svg { display: block; }
+.pz-appbar-root :focus-visible { outline: 2px solid var(--pz-accent); outline-offset: 3px; }
+.pz-appbar-root a { color: inherit; text-decoration: none; -webkit-tap-highlight-color: transparent; }
+
+.pz-appbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 48px;
+  padding: calc(6px + env(safe-area-inset-top, 0px)) 12px 6px 14px;
+  background: rgba(246, 241, 231, .96);
+  -webkit-backdrop-filter: saturate(140%) blur(18px);
+  backdrop-filter: saturate(140%) blur(18px);
+  border-bottom: 1px solid var(--pz-line);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, .55) inset;
+}
+.pz-appbar-home {
+  flex: 1 1 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  margin-left: -4px;
+  padding: 0 4px;
+  border-radius: 12px;
+  color: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.pz-appbar-home:hover { background: rgba(29, 29, 31, .045); }
+.pz-appbar-home:focus-visible { outline: 2px solid var(--pz-accent); outline-offset: 2px; }
+/* 「鼠服终端」入口（App 独立窗口 / 手机）：与主页、刷新并列的第三个必要入口 */
+.pz-appbar-terminal {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(63, 93, 74, .22);
+  background: rgba(63, 93, 74, .08);
+  color: #2f4a3a;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+  transition: background .2s, border-color .2s, transform .16s var(--pz-ease), color .2s;
+}
+.pz-appbar-terminal:hover { background: rgba(63, 93, 74, .14); border-color: rgba(63, 93, 74, .42); }
+.pz-appbar-terminal:active { transform: scale(.97); }
+.pz-appbar-terminal[aria-current="page"] { background: var(--pz-accent); border-color: var(--pz-accent); color: #fff; }
+.pz-appbar-icon {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(29, 29, 31, .2), 0 0 0 1px rgba(29, 29, 31, .08);
+}
+.pz-appbar-title {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.pz-appbar-refresh {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(29, 29, 31, .17);
+  background: #fff;
+  color: var(--pz-ink);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 2px 7px rgba(29, 29, 31, .09), 0 1px 0 rgba(255, 255, 255, .9) inset;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform .16s var(--pz-ease), background .2s, border-color .2s, box-shadow .2s, opacity .2s;
+}
+.pz-appbar-refresh:hover { background: #fffdf9; border-color: rgba(63, 93, 74, .4); box-shadow: 0 4px 12px rgba(29, 29, 31, .12); }
+.pz-appbar-refresh:active { transform: scale(.97); }
+.pz-appbar-refresh[disabled] { cursor: progress; opacity: .82; }
+.pz-appbar-refresh svg { width: 16px; height: 16px; flex: none; }
+.pz-appbar-refresh.is-busy svg { animation: pz-refresh-spin .8s linear infinite; }
+
+.pz-appbar-toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+  z-index: 2147483560; /* 高于安装指引(2147483500)、升级 toast(2147483550) */
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  max-width: calc(100vw - 24px);
+  padding: 11px 18px;
+  border-radius: 999px;
+  background: #1d1d1f;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: 0 12px 34px rgba(0, 0, 0, .34);
+  opacity: 0;
+  transform: translateX(-50%) translateY(8px);
+  pointer-events: none;
+  transition: opacity .2s ease, transform .2s var(--pz-ease);
+}
+.pz-appbar-toast.is-visible { opacity: 1; transform: translateX(-50%) translateY(0); }
+.pz-appbar-toast svg { width: 16px; height: 16px; flex: none; }
+
+@keyframes pz-refresh-spin { to { transform: rotate(360deg); } }
+
+@media (max-width: 360px) {
+  .pz-appbar { gap: 6px; padding-left: 10px; padding-right: 10px; }
+  .pz-appbar-title { font-size: 12.5px; }
+  .pz-appbar-home { gap: 6px; }
+  .pz-appbar-terminal { padding: 0 9px; font-size: 12px; }
+  .pz-appbar-refresh { gap: 5px; padding: 0 10px; font-size: 12.5px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pz-appbar-refresh { transition: none; }
+  .pz-appbar-refresh.is-busy svg { animation-duration: 1.8s; }
+  .pz-appbar-toast { transition: opacity .1s linear; }
+}
+
+@media print {
+  .pz-bar,
+  .pz-fab,
+  .pz-guide,
+  .pz-appbar { display: none !important; }
+}
+/* ==========================================================================
+   .18 App-like install UX：显眼主按钮「安装 App」/ 已安装「打开 App」/ 极简指引
+   ========================================================================== */
+#pz-install-bar .pz-bar-cta,
+#pz-install-bar .pz-bar-cta:hover,
+#pz-install-bar .pz-bar-cta:active { color: #fff !important; }
+.pz-bar-inner { min-height: 62px !important; gap: 10px !important; padding: 8px 12px 8px 14px !important; }
+.pz-bar-copy { min-width: 0 !important; flex: 1 1 auto; }
+.pz-bar-copy strong { font-size: 13.5px !important; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pz-bar-cta { min-height: 44px !important; padding: 10px 20px !important; font-size: 14px !important; font-weight: 800 !important; white-space: nowrap; flex: none; box-shadow: 0 6px 16px rgba(0, 113, 227, .28) !important; letter-spacing: -.01em; }
+.pz-bar-cta--open { background: #1f7a3d !important; box-shadow: 0 6px 16px rgba(31, 122, 61, .3) !important; }
+.pz-bar-close { width: 36px !important; height: 36px !important; flex: none; }
+.pz-fab { min-height: 54px !important; padding: 7px 16px 7px 8px !important; font-size: 15px !important; font-weight: 800 !important; box-shadow: 0 12px 30px rgba(0, 0, 0, .22), 0 2px 8px rgba(0, 0, 0, .12) !important; }
+.pz-fab-label { font-size: 15px; font-weight: 800; letter-spacing: -.01em; }
+.pz-fab--open { background: #1f7a3d !important; color: #fff !important; }
+.pz-fab--open .pz-fab-go { background: rgba(255, 255, 255, .18) !important; color: #fff !important; }
+.pz-onelead { margin: 14px 0 0; font-size: 14px; line-height: 1.65; color: var(--pz-ink-2, #4a4a4f); }
+.pz-actions--single { margin-top: 16px; }
+.pz-btn--install { min-height: 54px !important; padding: 14px 22px !important; font-size: 16px !important; font-weight: 800 !important; gap: 8px !important; box-shadow: 0 10px 24px rgba(0, 113, 227, .3) !important; }
+.pz-btn--install svg { width: 18px !important; height: 18px !important; }
+.pz-copy--wide { display: flex; width: 100%; justify-content: center; min-height: 46px; margin-top: 0; padding: 10px 18px; font-size: 14px; font-weight: 700; gap: 7px; border-radius: 999px; }
+.pz-copy--wide svg { width: 15px; height: 15px; }
+.pz-actions--ios { display: grid; grid-template-columns: 1.25fr 1fr; gap: 8px; align-items: stretch; }
+.pz-actions--ios .pz-copy--wide { min-height: 54px; font-size: 14px; }
+.pz-ios-hint { margin: 10px 0 0; padding: 10px 12px; border-radius: 12px; background: #eef6ff; color: #0b4f9c; font-size: 13px; line-height: 1.6; }
+.pz-ios-hint[hidden] { display: none !important; }
+@media (max-width: 640px) {
+  .pz-bar-inner { min-height: 58px !important; padding: 7px 9px 7px 11px !important; gap: 8px !important; }
+  .pz-bar-icon { width: 30px !important; height: 30px !important; }
+  .pz-bar-copy strong { font-size: 13px !important; }
+  .pz-bar-cta { min-height: 42px !important; padding: 8px 13px !important; font-size: 13px !important; }
+  .pz-bar-close { width: 32px !important; height: 32px !important; }
+  .pz-fab { height: 50px !important; min-height: 50px !important; font-size: 14px !important; padding: 5px 13px 5px 6px !important; }
+  .pz-fab-icon { width: 34px !important; height: 34px !important; }
+  .pz-fab-label { font-size: 14px; }
+  .pz-actions--ios { grid-template-columns: 1fr; }
+  .pz-btn--install { min-height: 52px !important; font-size: 15px !important; }
+  .pz-copy--wide { min-height: 46px; font-size: 13.5px; }
+}
+@media (max-width: 380px) {
+  .pz-bar-inner { padding-left: 9px !important; padding-right: 7px !important; gap: 6px !important; }
+  .pz-bar-copy strong { font-size: 12px !important; }
+  .pz-bar-cta { padding: 7px 10px !important; font-size: 12px !important; }
+  .pz-bar-close { width: 30px !important; height: 30px !important; }
+}
+
+/* ==========================================================================
+   .20 实时使用人数（App 独立窗口刷新栏第二行；复用 pz-design presence API）
+   ========================================================================== */
+.pz-appbar-presence { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 26px; padding: 4px 10px 5px; background: #f6f1e7; border-bottom: 1px solid var(--pz-line); color: #3d5145; font-size: 11.5px; font-weight: 600; line-height: 1.35; letter-spacing: .01em; text-align: center; }
+.pz-appbar-presence-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; background: #b08a3e; box-shadow: 0 0 0 2px rgba(176, 138, 62, .14); }
+.pz-appbar-presence.is-live .pz-appbar-presence-dot { background: #2e9e62; box-shadow: 0 0 0 2px rgba(46, 158, 98, .18); }
+.pz-appbar-presence b { font-weight: 800; color: #1f3b2c; font-variant-numeric: tabular-nums; }
+.pz-appbar-presence-text { min-width: 0; overflow-wrap: anywhere; }
+@media (max-width: 380px) { .pz-appbar-presence { font-size: 10.5px; gap: 5px; min-height: 24px; padding: 3px 8px 4px; } }
+
+/* ==========================================================================
+   .21 鼠服 MIDI 库入口（App 独立窗口刷新栏；首页/终端底部入口由 pz-design 提供）
+   ========================================================================== */
+.pz-appbar-music { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 44px; padding: 0 11px; border-radius: 999px; border: 1px solid rgba(104, 72, 170, .24); background: rgba(104, 72, 170, .08); color: #4b3a78; font-size: 12.5px; font-weight: 700; line-height: 1; white-space: nowrap; text-decoration: none; -webkit-tap-highlight-color: transparent; transition: background .2s, border-color .2s, transform .16s var(--pz-ease), color .2s; }
+.pz-appbar-music:hover { background: rgba(104, 72, 170, .14); border-color: rgba(104, 72, 170, .42); }
+.pz-appbar-music:active { transform: scale(.97); }
+.pz-appbar-music svg { width: 15px; height: 15px; flex: none; }
+/* 手机宽度：4 个入口（主页/终端/音乐/刷新）需腾位——隐藏主页文字只留头像，textContent 保留站名 */
+@media (max-width: 420px) {
+  .pz-appbar-home { flex: 0 0 auto !important; margin-left: 0 !important; padding: 0 2px !important; }
+  .pz-appbar-title { display: none !important; }
+  .pz-appbar-music { padding: 0 9px; gap: 4px; }
+  .pz-appbar-music-label { font-size: 12px; }
+}
+@media (max-width: 340px) {
+  .pz-appbar-music { padding: 0 8px; }
+  .pz-appbar-music svg { width: 14px; height: 14px; }
+}

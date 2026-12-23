@@ -1,0 +1,18 @@
+{
+  "name": "Knox County tactical base map",
+  "world": {
+    "width": 20000,
+    "height": 16500,
+    "sourceWorld": {
+      "width": 23400,
+      "height": 18900
+    }
+  },
+  "image": "knox-base.webp",
+  "labels": "knox-labels.json",
+  "source": "Vector reference data from the public PZ livemap (47.111.146.46.sslip.io/map/): layers.json / streets.json / labels.json; re-rendered locally in a dark tactical style.",
+  "generated": "2026-12-23",
+  "license": "Reference/fan-use only; Project Zomboid map data belongs to The Indie Stone.",
+  "imageFormat": "WebP q85 (294,226 B; 78% smaller than original 1,359,298 B PNG)",
+  "imageDimensions": "3200x2640"
+}
